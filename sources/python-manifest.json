@@ -1,0 +1,468 @@
+{
+  "snapshotDate": "2026-11-27",
+  "origin": "https://api.vex.com/v5/home/python/index.html",
+  "documents": [
+    {
+      "id": "python/3-wire/accelerometer",
+      "title": "Accelerometer",
+      "source": "https://api.vex.com/v5/home/python/3-wire/accelerometer.html",
+      "sha256": "38d4b558df580b2aea209c33f8a2cd4e963aa9683473f2a442668a44e3b25902",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/addressable_led",
+      "title": "Addressable LED",
+      "source": "https://api.vex.com/v5/home/python/3-wire/addressable_led.html",
+      "sha256": "fb0c11a9027d21a7e6bbf008cfbb747da51088d023b68c4663ce7d5b01506bca",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/analog",
+      "title": "Analog",
+      "source": "https://api.vex.com/v5/home/python/3-wire/analog.html",
+      "sha256": "a4ab0bd13949b2606eac68407934860e545966268f15a798127aecbe86557692",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/bumper",
+      "title": "Bumper Switch",
+      "source": "https://api.vex.com/v5/home/python/3-wire/bumper.html",
+      "sha256": "26e47fd3cbbce2f3bf9cb30a10b44a8137b917dc2746d5bd7116ca0b2f2f2084",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/digital-in",
+      "title": "Digital In",
+      "source": "https://api.vex.com/v5/home/python/3-wire/digital-in.html",
+      "sha256": "21dd72f7e5c3c433dd992c6d7f1406ecc29778771fe7487e051bf11517237867",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/digital-out",
+      "title": "Digital Out",
+      "source": "https://api.vex.com/v5/home/python/3-wire/digital-out.html",
+      "sha256": "dac72dcfb949434c541ef02f1a3726b04123b7f03e162ff577960a1a66417a0c",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/encoder",
+      "title": "Encoder",
+      "source": "https://api.vex.com/v5/home/python/3-wire/encoder.html",
+      "sha256": "c6f869121917b576637f020e94cf7f1b63cd272ddeba7281da7665d2de650465",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/expander",
+      "title": "3-Wire Expander",
+      "source": "https://api.vex.com/v5/home/python/3-wire/expander.html",
+      "sha256": "f3eadd0686db5a6ce16d53a51e07718119ee8210b74b6db6fe502905a629e016",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/gyro",
+      "title": "Gyro Sensor",
+      "source": "https://api.vex.com/v5/home/python/3-wire/gyro.html",
+      "sha256": "2ef93b3a62e31c962fedf1bf3698e4eb5fa5f912201acf45b62caa4fbbbd4249",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/index",
+      "title": "3-Wire Devices",
+      "source": "https://api.vex.com/v5/home/python/3-wire/index.html",
+      "sha256": "f8fc28d3fbffbda96a24a2a5f3f80dbdee0d9367c23a9b55b4dbb4770ee9a097",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/led",
+      "title": "LED Indicator",
+      "source": "https://api.vex.com/v5/home/python/3-wire/led.html",
+      "sha256": "77432dcbe1272c942e3ed06562f64b7314422b3c1b40974cc007e163d9a366d2",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/light-sensor",
+      "title": "Light Sensor",
+      "source": "https://api.vex.com/v5/home/python/3-wire/light-sensor.html",
+      "sha256": "f3a8a7ad8f7a4490ab4de490b11d8631a0b3163c55c1fe3e8887db647c4228ce",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/limit-switch",
+      "title": "Limit Switch",
+      "source": "https://api.vex.com/v5/home/python/3-wire/limit-switch.html",
+      "sha256": "fb885cf0d245f11c8e8676611110cacfc7f69cdd49f22de5d2de9517e02835da",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/line-tracker",
+      "title": "Line Tracker",
+      "source": "https://api.vex.com/v5/home/python/3-wire/line-tracker.html",
+      "sha256": "9087359780c4883d57ae4d68c6c78bdb737d5c432f9233894e263034d43a2cb7",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/object_sensor",
+      "title": "Object Sensor",
+      "source": "https://api.vex.com/v5/home/python/3-wire/object_sensor.html",
+      "sha256": "740b64eddc3f18b157ece8e16fb8eb0af49a5149bc99daf893c0fa88bcf0d529",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/potentiometer",
+      "title": "Potentiometer",
+      "source": "https://api.vex.com/v5/home/python/3-wire/potentiometer.html",
+      "sha256": "b8f9429ff9f1aeb9c3e0a153332d1d289e870efb61c69b0094e2df5ae52bebf2",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/pwm",
+      "title": "Pulse Width Modulation (PWM)",
+      "source": "https://api.vex.com/v5/home/python/3-wire/pwm.html",
+      "sha256": "ef0b84cda77c5e0b4a76f9e3b72273a6ff3608733d826169291a8f7203926fc3",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/3-wire/range-finder",
+      "title": "Range Finder",
+      "source": "https://api.vex.com/v5/home/python/3-wire/range-finder.html",
+      "sha256": "af5c6a7beda2066608db31d28fdd16bcb1c39af1316fd78efbf7abec397ab671",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Arm",
+      "title": "6-Axis Arm",
+      "source": "https://api.vex.com/v5/home/python/Arm.html",
+      "sha256": "02c3afb79c1f0a16028eebe9fc9a6ab23d64226e0755701376ca31a6d6451e92",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Brain",
+      "title": "Brain",
+      "source": "https://api.vex.com/v5/home/python/Brain.html",
+      "sha256": "ccafd41a1e809279fe273cf34bd63132b2829847aacaa63d396ef5140ad3b94d",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Competition",
+      "title": "Competition",
+      "source": "https://api.vex.com/v5/home/python/Competition.html",
+      "sha256": "aa2ce83fcbb2cce0d3adeee60fbc20aa9dbd487dca88259c0b63aa057a6bec8a",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Console",
+      "title": "Console",
+      "source": "https://api.vex.com/v5/home/python/Console.html",
+      "sha256": "bf98a500bf800edbd0666af89165133d86e1b6ac21345da7e6dc45ba6bac4b36",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Controller",
+      "title": "Controller",
+      "source": "https://api.vex.com/v5/home/python/Controller.html",
+      "sha256": "27c3181d24bcc61894076933ea4a3f42021f2f83b7041aec2ba5c8133f0b63cf",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Drivetrain",
+      "title": "Drivetrain",
+      "source": "https://api.vex.com/v5/home/python/Drivetrain.html",
+      "sha256": "1e68598c8488964d818877785b300dec2f8abf9104a8380127d9d5e023029270",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Help_Landing",
+      "title": "Command Help",
+      "source": "https://api.vex.com/v5/home/python/Help_Landing.html",
+      "sha256": "67f8a9dfd3ee0885a75bd292e951a382d4f822dbe7a91bb862f09045b78fce0a",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Inertial",
+      "title": "Inertial",
+      "source": "https://api.vex.com/v5/home/python/Inertial.html",
+      "sha256": "732a4889b791ca7a19b3ba53c52fd33da216a823c9d5511eb93e081e7b2c5b0e",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Color_objects",
+      "title": "Custom Colors",
+      "source": "https://api.vex.com/v5/home/python/Logic/Color_objects.html",
+      "sha256": "cd498c493f6e313dee02c54addf264f3be7378806ef2e0445de9d14f29cb6705",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Comments",
+      "title": "Comments",
+      "source": "https://api.vex.com/v5/home/python/Logic/Comments.html",
+      "sha256": "88d974071787b485689ae6d5f8270aeae2037016bffeb02b9cc0f16de8ef62c6",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Control",
+      "title": "Control",
+      "source": "https://api.vex.com/v5/home/python/Logic/Control.html",
+      "sha256": "5e67c38722fa4ee38d4fe2d1c14927d84e164f37eba701bdf09e439697be5e5c",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Custom_formatting",
+      "title": "String Formatting",
+      "source": "https://api.vex.com/v5/home/python/Logic/Custom_formatting.html",
+      "sha256": "5c216002d6a5b0b4f6feee87466b2cbb1a4d5f38884174bccfbddf9883c28970",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Events",
+      "title": "Events",
+      "source": "https://api.vex.com/v5/home/python/Logic/Events.html",
+      "sha256": "ff3387397d470c507cf1b72832a294943d3e75ee888d43bb7246c1ef6b28bc5e",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Functions",
+      "title": "Functions",
+      "source": "https://api.vex.com/v5/home/python/Logic/Functions.html",
+      "sha256": "d81c83658ded1f2a06a05ad59f8c74c9a6f353917ed6b5da77bc9cc22d0286db",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Math",
+      "title": "Math",
+      "source": "https://api.vex.com/v5/home/python/Logic/Math.html",
+      "sha256": "38f428d03bb1f6d89e44020d6c9fea7fad3cf17dcadb89c30ce8d8ff14ed9984",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Operators",
+      "title": "Operators",
+      "source": "https://api.vex.com/v5/home/python/Logic/Operators.html",
+      "sha256": "ed6b2165f1069ea20052adb51d1f0a021e6b8a234a72d111b0e87258c3f64c9c",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Random",
+      "title": "Random",
+      "source": "https://api.vex.com/v5/home/python/Logic/Random.html",
+      "sha256": "4dee5a32d6c6471a4527734595af82d3b84c5ac93f4627b90bd845873adb02a2",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Threads",
+      "title": "Threads",
+      "source": "https://api.vex.com/v5/home/python/Logic/Threads.html",
+      "sha256": "a2cd0827e4ee93439889f05976364dadb224dfb3d9b46fea8716579a89b1e71b",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Timer",
+      "title": "Timer",
+      "source": "https://api.vex.com/v5/home/python/Logic/Timer.html",
+      "sha256": "65861386a692694c215cdad27e0e0e475dff9cebd8d154127ae037fff07745cb",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/Variables",
+      "title": "Variables",
+      "source": "https://api.vex.com/v5/home/python/Logic/Variables.html",
+      "sha256": "aac6a8b4efea6d44f353498612cdd7019970d80efb57ec01a1c9e6f9304601f5",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Logic/index",
+      "title": "Logic",
+      "source": "https://api.vex.com/v5/home/python/Logic/index.html",
+      "sha256": "a805cb0a4181fc81099c4fdc6cb057fd170c9d593cd93e694a56a341a7151e53",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Magnet",
+      "title": "Magnet",
+      "source": "https://api.vex.com/v5/home/python/Magnet.html",
+      "sha256": "5d21f4c37b035908ea76162b2d6fc58803b1d799b50e7dd5676f9f6a81f115e6",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Micropython_libraries",
+      "title": "MicroPython Libraries",
+      "source": "https://api.vex.com/v5/home/python/Micropython_libraries.html",
+      "sha256": "a76891b34f5b69f5b706d893fbe8e726789adb390c8dcaaddd3b2d3e419b42c6",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Motion/index",
+      "title": "Motion",
+      "source": "https://api.vex.com/v5/home/python/Motion/index.html",
+      "sha256": "62f935e42b0dbe2240d59ba9862498e167c137c9c9b3f0c5a6b20b3538c5781e",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Motion/mc55",
+      "title": "Motor Controller 55",
+      "source": "https://api.vex.com/v5/home/python/Motion/mc55.html",
+      "sha256": "9bcb54bd7179a801bcd0603e1fa105368d9b2615c7622869a6de8bf1316dafa0",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Motion/motor_393",
+      "title": "Motor 393",
+      "source": "https://api.vex.com/v5/home/python/Motion/motor_393.html",
+      "sha256": "1a54437ef042057c5aa3e54e9054756fd6af181e0909fc70787345873f805636",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Motion/motor_and_motor_group",
+      "title": "Motor and Motor Group",
+      "source": "https://api.vex.com/v5/home/python/Motion/motor_and_motor_group.html",
+      "sha256": "eda8ba47bdba44d66469e195cc0d7cde8cc21362e55a9c717278bd32f190e0ea",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Motion/servo_motor",
+      "title": "Servo Motor",
+      "source": "https://api.vex.com/v5/home/python/Motion/servo_motor.html",
+      "sha256": "c773690c7641f3d367623069b533886327f909b256ef2a64d746d7ec6b30fb3b",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Motion/victor_motor",
+      "title": "Victor Motor",
+      "source": "https://api.vex.com/v5/home/python/Motion/victor_motor.html",
+      "sha256": "75bab9649903c8fbfc1c8cb6704aba68c1f524cb1ce8ef1e96e1605993fce591",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Pneumatics/cte_pneumatics",
+      "title": "CTE Pneumatics",
+      "source": "https://api.vex.com/v5/home/python/Pneumatics/cte_pneumatics.html",
+      "sha256": "c999e19db64e2a03f15a742156f671e81f04d8583756069484685f732aacb8bc",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Pneumatics/index",
+      "title": "Pneumatics",
+      "source": "https://api.vex.com/v5/home/python/Pneumatics/index.html",
+      "sha256": "2a6cb01bae99eb30684f0d8f34c60ba836aa5a3c18c9687cd25ec9614e467b0b",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Pneumatics/v5_pneumatics",
+      "title": "V5 Pneumatics",
+      "source": "https://api.vex.com/v5/home/python/Pneumatics/v5_pneumatics.html",
+      "sha256": "4656b94b082ba39ac59e171fe2b719da6562b90cce00a4f184263cc9f06f3677",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/SDcard",
+      "title": "SD Card",
+      "source": "https://api.vex.com/v5/home/python/SDcard.html",
+      "sha256": "88c179ba32c0bf97bc39273270456fe245a5653786454e89d915d000090ce669",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Screen",
+      "title": "Screen",
+      "source": "https://api.vex.com/v5/home/python/Screen.html",
+      "sha256": "a40b7bf2574c6f2a4ac51677a241bb1f8916e9f94712b2f5db96c0aaf218d068",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Sensing/Battery",
+      "title": "V5 Robot Battery",
+      "source": "https://api.vex.com/v5/home/python/Sensing/Battery.html",
+      "sha256": "5f5fa6c3f9b1d47d9c5e22b05aa3a32c3b7946dddffbe38a9cb7886bb853dc7b",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Sensing/distance-sensor",
+      "title": "Distance Sensor",
+      "source": "https://api.vex.com/v5/home/python/Sensing/distance-sensor.html",
+      "sha256": "dbee650ab489c3380b9aeea481283481a268f105920a13766b87ad4c6705ed0f",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Sensing/gps-sensor",
+      "title": "GPS Sensor",
+      "source": "https://api.vex.com/v5/home/python/Sensing/gps-sensor.html",
+      "sha256": "d0287d9f9d68c5128e1702fd5d76af5809ca7b16bdcfed02ac18f8e7ab3a87f8",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Sensing/index",
+      "title": "Sensing",
+      "source": "https://api.vex.com/v5/home/python/Sensing/index.html",
+      "sha256": "268a3ff4ca5b934ea6e1b5430c797f5af5008beb89e0b33638824bc986d19be5",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Sensing/optical-sensor",
+      "title": "Optical Sensor",
+      "source": "https://api.vex.com/v5/home/python/Sensing/optical-sensor.html",
+      "sha256": "f3e0d7b2103559b91f77e21445c47c46cbe75d2b3af1bf0f863ac99c2c84f4c5",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Sensing/rotation-sensor",
+      "title": "Rotation Sensor",
+      "source": "https://api.vex.com/v5/home/python/Sensing/rotation-sensor.html",
+      "sha256": "a7a71f27ca4a2a7b1f6cd62421e9eb858951520271ced8152986c023f78fb552",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Sound",
+      "title": "Sound",
+      "source": "https://api.vex.com/v5/home/python/Sound.html",
+      "sha256": "bee721098fdd15b9a1083602ef3a59cfdd7970d3005d5e68e91dc1e9190a7d93",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/VEXlink/MessageLink",
+      "title": "MessageLink",
+      "source": "https://api.vex.com/v5/home/python/VEXlink/MessageLink.html",
+      "sha256": "7fd4f477ce2f853ef04b3423b3c0eb97ccca78e4f99208cf67ac5c5fd813dc87",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/VEXlink/SerialLink",
+      "title": "SerialLink",
+      "source": "https://api.vex.com/v5/home/python/VEXlink/SerialLink.html",
+      "sha256": "5515f1e7e822a575622abfd1b30248d6425cc7d2c80c9f50ec7343d13598a696",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/VEXlink/index",
+      "title": "VEXlink",
+      "source": "https://api.vex.com/v5/home/python/VEXlink/index.html",
+      "sha256": "f0ed5d3a3979234b019f690db85c94d0ba1c093a4b335d90040624cebe5e52c5",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Vision/AiVision",
+      "title": "AI Vision",
+      "source": "https://api.vex.com/v5/home/python/Vision/AiVision.html",
+      "sha256": "63c8f14dc3ec3cd5c22574d7932366f6ada4fa95bec63dcc56912d0cef95477a",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Vision/Vision",
+      "title": "Vision",
+      "source": "https://api.vex.com/v5/home/python/Vision/Vision.html",
+      "sha256": "0413a0477b0a50ee7bbb25649d836a72d16b505aabb7f40b1ac06de2a064bbd0",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/Vision/index",
+      "title": "Vision",
+      "source": "https://api.vex.com/v5/home/python/Vision/index.html",
+      "sha256": "091cab2f180e28742b092dc037307f158915684c80d048b5cd49e4411cb2f09e",
+      "apiLanguage": "python"
+    },
+    {
+      "id": "python/index",
+      "title": "Python",
+      "source": "https://api.vex.com/v5/home/python/index.html",
+      "sha256": "293a1e093f254683ca3770593a3afbce5ef2562ecd4a0c675135d645f18f6bdc",
+      "apiLanguage": "python"
+    }
+  ]
+}

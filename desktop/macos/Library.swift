@@ -54,7 +54,7 @@ final class LimitedDownload: NSObject, URLSessionDataDelegate {
         guard url.scheme == "https", url.user == nil, url.password == nil, url.port == nil || url.port == 443 else { return false }
         if policy == .official {
             return url.host == "api.vex.com" && (url.path == "/v5/searchindex.js" ||
-                url.path.hasPrefix("/v5/_sources/home/cpp/") && url.path.hasSuffix(".md.txt"))
+                (url.path.hasPrefix("/v5/_sources/home/cpp/") || url.path.hasPrefix("/v5/_sources/home/python/")) && url.path.hasSuffix(".md.txt"))
         }
         if url.host == "api.github.com" { return url.path.hasPrefix("/repos/\(Self.repository)/releases/") }
         if url.host == "github.com" { return url.path.hasPrefix("/\(Self.repository)/releases/download/") }
@@ -196,6 +196,17 @@ final class LibraryStore {
             guard page["id"] as? String == pageID, !(page["en"] as? String ?? "").isEmpty,
                   !(page["zh"] as? String ?? "").isEmpty else { throw AtlasError.invalid("incomplete-translation") }
         }
+        var sourceIDs = Set<String>()
+        for original in originals {
+            guard let pageID = original["id"] as? String, matches(pageID, "^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$"), sourceIDs.insert(pageID).inserted,
+                  let hash = original["sha256"] as? String, matches(hash, "^[a-f0-9]{64}$") else { throw AtlasError.invalid("incomplete-library") }
+        }
+        guard sourceIDs == ids else { throw AtlasError.invalid("incomplete-library") }
+        // A valid older C++-only feed must not remove the embedded Python section.
+        let embedded = try readJSON(bundled.appendingPathComponent("catalog.json"))["documents"] as? [[String: Any]] ?? []
+        for required in ["index", "python/index"] where embedded.contains(where: { $0["id"] as? String == required }) {
+            guard ids.contains(required) else { throw AtlasError.invalid("incomplete-library") }
+        }
     }
     func install(_ data: Data) throws -> Bool {
         let fm = FileManager.default, staging = root.appendingPathComponent("staging-" + UUID().uuidString)
@@ -314,14 +325,16 @@ final class MacUpdates {
             let index = try json(Data(text[prefix.upperBound..<suffix.lowerBound].utf8))
             guard let names = index["docnames"] as? [String], let titles = index["titles"] as? [String], names.count == titles.count else { throw AtlasError.invalid("invalid-index") }
             var remote: [(String, String)] = [], seen = Set<String>()
-            for (name, title) in zip(names, titles) where name.hasPrefix("home/cpp/") {
-                let id = String(name.dropFirst(9))
+            let includePython = previous.keys.contains { $0.hasPrefix("python/") }
+            for (name, title) in zip(names, titles) where name.hasPrefix("home/cpp/") || includePython && name.hasPrefix("home/python/") {
+                let id = String(name.dropFirst(name.hasPrefix("home/python/") ? 5 : 9))
                 guard matches(id, "^[A-Za-z0-9_-]+(/[A-Za-z0-9_-]+)*$"), !title.isEmpty, seen.insert(id).inserted else { throw AtlasError.invalid("invalid-index") }
                 remote.append((id, title))
             }
-            guard seen.contains("index"), remote.count <= 2000 else { throw AtlasError.invalid("invalid-index") }
+            guard seen.contains("index"), !includePython || seen.contains("python/index"), remote.count <= 2000 else { throw AtlasError.invalid("invalid-index") }
+            func sourcePath(_ id: String) -> String { "home/" + (id.hasPrefix("python/") ? id : "cpp/" + id) }
             func change(_ id: String, _ title: String, _ kind: String) -> [String: Any] {
-                ["id": id, "title": title, "zhTitle": previous[id]?["zhTitle"] as? String ?? "", "kind": kind, "source": "https://api.vex.com/v5/home/cpp/\(id).html"]
+                ["id": id, "title": title, "zhTitle": previous[id]?["zhTitle"] as? String ?? "", "kind": kind, "source": "https://api.vex.com/v5/\(sourcePath(id)).html"]
             }
             var changes = previous.keys.sorted().filter { !seen.contains($0) }.map { change($0, previous[$0]?["title"] as? String ?? $0, "removed") }
             var failures: [[String: Any]] = [], checked = 0, completed = 0
@@ -334,7 +347,7 @@ final class MacUpdates {
                     for (id, title) in batch {
                         group.addTask {
                             do {
-                                let bytes = try await self.fetch(URL(string: "https://api.vex.com/v5/_sources/home/cpp/\(id).md.txt")!, .official, 8*1024*1024)
+                                let bytes = try await self.fetch(URL(string: "https://api.vex.com/v5/_sources/\(sourcePath(id)).md.txt")!, .official, 8*1024*1024)
                                 guard var content = String(data: bytes, encoding: .utf8), matches(content, "(?m)^#\\s+\\S"), !content.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("<") else { throw AtlasError.invalid("invalid-content") }
                                 if content.hasPrefix("\u{feff}") { content.removeFirst() }
                                 content = content.replacingOccurrences(of: "\r\n", with: "\n").replacingOccurrences(of: "\r", with: "\n")

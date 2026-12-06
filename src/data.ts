@@ -12,6 +12,11 @@ export const GROUPS = [
   { id: 'VEXlink', zh: 'VEXlink 通信', en: 'VEXlink', icon: Radio, color: 'green' },
   { id: 'CTE_Workcell', zh: 'CTE 工作站', en: 'CTE workcell', icon: Workflow, color: 'orange' },
   { id: 'Console', zh: '控制台', en: 'Console', icon: Settings2, color: 'purple' },
+  { id: 'Vision', zh: '视觉设备', en: 'Vision', icon: Scan, color: 'purple' },
+  { id: 'Pneumatics', zh: '气动装置', en: 'Pneumatics', icon: Settings2, color: 'blue' },
+  { id: 'MicroPython', zh: 'MicroPython 库', en: 'MicroPython libraries', icon: Code2, color: 'blue' },
+  { id: 'Magnet', zh: '电磁铁', en: 'Magnet', icon: Radio, color: 'orange' },
+  { id: 'Sound', zh: '声音', en: 'Sound', icon: Activity, color: 'purple' },
   { id: 'Essentials', zh: '参考指南', en: 'Getting started', icon: BookOpen, color: 'blue' },
 ];
 
@@ -21,6 +26,13 @@ export const QUICK = [
   { id: 'Smart_Port_Devices/Inertial_Sensor', name: 'inertial', zh: '惯性传感器', en: 'Inertial sensor', icon: Activity, color: 'purple' },
   { id: 'Brain/Screen', name: 'brain::lcd', zh: '主控器屏幕', en: 'Brain screen', icon: CircuitBoard, color: 'blue' },
 ];
+export const PYTHON_QUICK = [
+  {id:'python/Motion/motor_and_motor_group',name:'Motor / MotorGroup',zh:'电机与电机组',en:'Motor & motor group',icon:Cog,color:'orange'},
+  {id:'python/Drivetrain',name:'drivetrain.drive_for',zh:'传动系统',en:'Drivetrain',icon:Route,color:'green'},
+  {id:'python/Inertial',name:'inertial.heading',zh:'惯性传感器',en:'Inertial sensor',icon:Activity,color:'purple'},
+  {id:'python/Screen',name:'brain.screen.print',zh:'主控器屏幕',en:'Brain screen',icon:CircuitBoard,color:'blue'},
+];
+export const apiName=(entry: {id:string})=>entry.id.startsWith('python/')?'Python':'C++';
 
 export const TERMS = [
   ['Brain', '主控器', 'V5 机器人的主控设备；代码中的 Brain 通常是 brain 类的实例。', 'The V5 robot’s main computing device; Brain is typically an instance of the brain class.'],

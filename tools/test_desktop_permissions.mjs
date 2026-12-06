@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,mkdirSync,copyFileSync,readdirSync,existsSync
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import {chromium} from 'playwright';
+import {createServer} from 'node:net';
 const root=path.resolve(import.meta.dirname,'..');
 const version=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).version;
 const fixture=path.join(root,'build','permissions-'+Date.now());mkdirSync(fixture,{recursive:true});
@@ -31,13 +32,15 @@ const restrictions=[];
 const deny=(target,right)=>restrictions.push([target,command('deny',target,right)]);
 const delay=ms=>new Promise(r=>setTimeout(r,ms));
 let child,browser;
+let debugPort;
+async function freePort(){const server=createServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const port=server.address().port;await new Promise(resolve=>server.close(resolve));return port;}
 async function close(){
   if(browser){const page=browser.contexts()[0].pages()[0];await page.evaluate(()=>window.atlasDesktop.close()).catch(()=>{});await browser.close().catch(()=>{});browser=null;}
   for(let attempt=0;attempt<30&&child?.exitCode===null;attempt++)await delay(100);
   if(child?.exitCode===null){child.kill();await delay(300);}
   // WebView child processes can outlive the form briefly and still own its debug port.
   for(let attempt=0;attempt<50;attempt++){
-    try{await fetch('http://127.0.0.1:9336/json/version',{signal:AbortSignal.timeout(500)});await delay(100);}
+    try{await fetch('http://127.0.0.1:'+debugPort+'/json/version',{signal:AbortSignal.timeout(500)});await delay(100);}
     catch{return;}
   }
   throw Error('Previous WebView debug server did not close');
@@ -45,10 +48,11 @@ async function close(){
 try{
   deny(app,'write');deny(legacy,'read');deny(blocked,'write');
   for(const [name,userRoot,recovered] of [['legacy',path.join(fixture,'clean-user-data'),false],['blocked',blocked,true]]){
-    child=spawn(exe,['--test','--user-root='+userRoot],{windowsHide:true,stdio:'ignore'});
+    debugPort=await freePort();
+    child=spawn(exe,['--test','--debug-port='+debugPort,'--user-root='+userRoot],{windowsHide:true,stdio:'ignore'});
     let lastError;
-    for(let attempt=0;attempt<70;attempt++){
-      try{browser=await chromium.connectOverCDP('http://127.0.0.1:9336',{timeout:2000});break;}catch(error){lastError=error;assert.equal(child.exitCode,null,'Standard-user host exited before opening');await delay(350);}
+    for(let attempt=0;attempt<140;attempt++){
+      try{browser=await chromium.connectOverCDP('http://127.0.0.1:'+debugPort,{timeout:2000});break;}catch(error){lastError=error;assert.equal(child.exitCode,null,'Standard-user host exited before opening');await delay(350);}
     }
     assert(browser,'Standard-user debug connection failed: '+lastError?.message);
     const page=browser.contexts()[0].pages()[0];

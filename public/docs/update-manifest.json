@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "snapshotId": "23915d016c91c928397485e5f266fa631a12a4d6afaf0cb593aca0d9e39a3035",
-  "snapshotDate": "2026-11-17",
+  "snapshotId": "f6abd051e3a3623e25238ee814480654b6b01dbfbbed66e8d018a5b2a9366127",
+  "snapshotDate": "2026-11-27",
   "documents": [
     {
       "id": "3-Wire_Devices/3-Wire_Expander",
@@ -410,6 +410,402 @@
       "title": "C++",
       "zhTitle": "C++ 参考指南",
       "sha256": "ff801fbc2d1f7e59240a40847aa96cd92092c4698eef54009ed2dcaf757ba56e"
+    },
+    {
+      "id": "python/3-wire/accelerometer",
+      "title": "Accelerometer",
+      "zhTitle": "加速度计",
+      "sha256": "bce5b8cc9ca97e1af8f76443a3680aac2c6a287fcaf131baf619744a89c6fd55"
+    },
+    {
+      "id": "python/3-wire/addressable_led",
+      "title": "Addressable LED",
+      "zhTitle": "可寻址 LED 灯带",
+      "sha256": "978368feabf97e746febb4b5f5317b9f7d14ed954f8d65ce82a7697e4f2dbd8a"
+    },
+    {
+      "id": "python/3-wire/analog",
+      "title": "Analog",
+      "zhTitle": "模拟输入",
+      "sha256": "6ccb8398f52902a1e63090e29836b8dcc26123de68c203d47640685edc4fb7e7"
+    },
+    {
+      "id": "python/3-wire/bumper",
+      "title": "Bumper Switch",
+      "zhTitle": "碰撞开关",
+      "sha256": "df8cbb7ea8f7db145561d7fb47bb5707f1be31883498ba2264bac31cc1803e1a"
+    },
+    {
+      "id": "python/3-wire/digital-in",
+      "title": "Digital In",
+      "zhTitle": "数字输入",
+      "sha256": "b11a2e5f63efec9e3fa033b2b8a24f732ec0fff4e53ac697608aa5e7aa6f3944"
+    },
+    {
+      "id": "python/3-wire/digital-out",
+      "title": "Digital Out",
+      "zhTitle": "数字输出",
+      "sha256": "982b9a0f80c08d1fbb0ae5db197cb583c2fc692d3fd1386668d99d6c5fe9e61e"
+    },
+    {
+      "id": "python/3-wire/encoder",
+      "title": "Encoder",
+      "zhTitle": "编码器",
+      "sha256": "ec67996af4433fb476f3eea4b32d20016cbb18d385cd6480e170e8fb4fc32655"
+    },
+    {
+      "id": "python/3-wire/expander",
+      "title": "3-Wire Expander",
+      "zhTitle": "三线端口扩展器",
+      "sha256": "6003d0334feb8a46e0ac00ec525c210e6d0bbac78db5d6a288b685ba777c8b32"
+    },
+    {
+      "id": "python/3-wire/gyro",
+      "title": "Gyro Sensor",
+      "zhTitle": "陀螺仪",
+      "sha256": "79ece9adef210e1ae402abaddf2e8924cdb424efde326baa42ce6ea553be5d86"
+    },
+    {
+      "id": "python/3-wire/index",
+      "title": "3-Wire Devices",
+      "zhTitle": "三线设备",
+      "sha256": "6ec8c7ab97a69bf606e3124c1414e3f380c86fb728ad85e533252047be414469"
+    },
+    {
+      "id": "python/3-wire/led",
+      "title": "LED Indicator",
+      "zhTitle": "LED 指示灯",
+      "sha256": "f7269d7fe31a0b1e8085b4340625c4b6bda7460c76b21c20a8281df917201297"
+    },
+    {
+      "id": "python/3-wire/light-sensor",
+      "title": "Light Sensor",
+      "zhTitle": "光线传感器",
+      "sha256": "5f6b758b220a4b75a23160a41b9a98fe9e1aa4351ef12debbe55884e7c1c992d"
+    },
+    {
+      "id": "python/3-wire/limit-switch",
+      "title": "Limit Switch",
+      "zhTitle": "限位开关",
+      "sha256": "0683566048faba585c48bf1675e4a21c3d439752701d42ca49b9841945e5136f"
+    },
+    {
+      "id": "python/3-wire/line-tracker",
+      "title": "Line Tracker",
+      "zhTitle": "巡线传感器",
+      "sha256": "0143890eaf863d8397c59567fe0f0cce9ffeb4d781c501f08132555ae787b4ef"
+    },
+    {
+      "id": "python/3-wire/object_sensor",
+      "title": "Object Sensor",
+      "zhTitle": "物体检测传感器",
+      "sha256": "e502e4667dec380b558dedcaeb54a3b132aee5229ecf4178067ca718e07447ec"
+    },
+    {
+      "id": "python/3-wire/potentiometer",
+      "title": "Potentiometer",
+      "zhTitle": "电位器",
+      "sha256": "398aa598429b5b198441dae1c2e85cbe117291a12e519a140f660e67a14d4ad5"
+    },
+    {
+      "id": "python/3-wire/pwm",
+      "title": "Pulse Width Modulation (PWM)",
+      "zhTitle": "脉宽调制（PWM）",
+      "sha256": "a7ea35f2127e5bb2073504f9d7ac3d7db7dc236aa9480836d5d4c30fa456329e"
+    },
+    {
+      "id": "python/3-wire/range-finder",
+      "title": "Range Finder",
+      "zhTitle": "超声波测距传感器",
+      "sha256": "18e9e941f1dbdaebe0b6bb5eb5384a4ee51dde54d884d4b6e7899a10ef4c7f8e"
+    },
+    {
+      "id": "python/Arm",
+      "title": "6-Axis Arm",
+      "zhTitle": "六轴机械臂",
+      "sha256": "b3be7aca845a1eb45c71e5d6bddea0bdde917337fb023f292fa2d1db3ee5e09a"
+    },
+    {
+      "id": "python/Brain",
+      "title": "Brain",
+      "zhTitle": "主控器",
+      "sha256": "a33c65a89b60353a126e6a5cd2c16b2c64cde111b5be59a6c4d7b556c0e28a90"
+    },
+    {
+      "id": "python/Competition",
+      "title": "Competition",
+      "zhTitle": "竞赛控制",
+      "sha256": "c7ae7437307e43604b530f58b35f0280f9cf029cf7aa0922a8210979879cff88"
+    },
+    {
+      "id": "python/Console",
+      "title": "Console",
+      "zhTitle": "控制台",
+      "sha256": "d2f5159b4fdb986e093fecb17b3b54825d3be8b5e0f6d5777bd4c7a24306c991"
+    },
+    {
+      "id": "python/Controller",
+      "title": "Controller",
+      "zhTitle": "遥控器",
+      "sha256": "791ec8353ddb3d627a549caccefbbbebc9e75245874baa1a777f582536b2054c"
+    },
+    {
+      "id": "python/Drivetrain",
+      "title": "Drivetrain",
+      "zhTitle": "传动系统",
+      "sha256": "9eba76430200b4762872655a9d21d69f351601989c52000def7f2c219e62f69b"
+    },
+    {
+      "id": "python/Help_Landing",
+      "title": "Command Help",
+      "zhTitle": "命令帮助",
+      "sha256": "b882be8da5d758407e4b7b7953729ac103cf340851d1a2fa36c21956876802c6"
+    },
+    {
+      "id": "python/Inertial",
+      "title": "Inertial",
+      "zhTitle": "惯性传感器",
+      "sha256": "30d49eeb863be75a37e64a99e4195fe529f48c5ab9286fbadbbe8cc30d9e58aa"
+    },
+    {
+      "id": "python/Logic/Color_objects",
+      "title": "Custom Colors",
+      "zhTitle": "自定义颜色",
+      "sha256": "4e83cccdedc822b36057099e66dbbde4d1788582e117e1397ac4ffe666edad56"
+    },
+    {
+      "id": "python/Logic/Comments",
+      "title": "Comments",
+      "zhTitle": "注释",
+      "sha256": "6d30c7af46406faa88bf89daba196ea3eb534f6fc9e4b41f67d432908f2e84c8"
+    },
+    {
+      "id": "python/Logic/Control",
+      "title": "Control",
+      "zhTitle": "流程控制",
+      "sha256": "936529a72dc9280725b8399b2c2aaf58eee3f0dc1b54d85823522722f0fd1b60"
+    },
+    {
+      "id": "python/Logic/Custom_formatting",
+      "title": "String Formatting",
+      "zhTitle": "字符串格式",
+      "sha256": "429c5940741079de9ea1e558d37d95795afa231e1e44889acc16650b6b30a9b2"
+    },
+    {
+      "id": "python/Logic/Events",
+      "title": "Events",
+      "zhTitle": "事件",
+      "sha256": "db2d33f6de2db372354b283812a0b97bb46e53928ec9a2155e8f94877d2de3ee"
+    },
+    {
+      "id": "python/Logic/Functions",
+      "title": "Functions",
+      "zhTitle": "函数",
+      "sha256": "c4dc9aab227c4bcedc8e5a78561fc9d9c52d9984fba6058b4c88c7365312ffce"
+    },
+    {
+      "id": "python/Logic/Math",
+      "title": "Math",
+      "zhTitle": "数学函数",
+      "sha256": "e7ac13648723cf0f605d9d75e37d87b58fd3297a9e4af0a7b2f661325d54d4db"
+    },
+    {
+      "id": "python/Logic/Operators",
+      "title": "Operators",
+      "zhTitle": "运算符",
+      "sha256": "965f73fd219d7d67e3262af0b1c5c0bc82c8bfe7b35e60708086b5d7d135d700"
+    },
+    {
+      "id": "python/Logic/Random",
+      "title": "Random",
+      "zhTitle": "随机数",
+      "sha256": "6c669e9f09ee3a211d7ce46184843b9d504fe939e9b649e91de86a96b301ea8f"
+    },
+    {
+      "id": "python/Logic/Threads",
+      "title": "Threads",
+      "zhTitle": "线程",
+      "sha256": "a61630166801ac2dedac29d7a801d2487346d5ebcf926f51dcc973a1b0b9603d"
+    },
+    {
+      "id": "python/Logic/Timer",
+      "title": "Timer",
+      "zhTitle": "计时器",
+      "sha256": "e50d833e48c317836ab39c902de04fb36185852f54c065f86eabdd6bf8e2f2cd"
+    },
+    {
+      "id": "python/Logic/Variables",
+      "title": "Variables",
+      "zhTitle": "变量",
+      "sha256": "cde2a52573f635a6e3b5e779d094abdce54dc2f6aaa82ac2036ddb03dfacc017"
+    },
+    {
+      "id": "python/Logic/index",
+      "title": "Logic",
+      "zhTitle": "程序逻辑",
+      "sha256": "5a6d8cd47dbc5bba6dc8989b380e1b4800cc40efd349f7b2420b57877bcb6080"
+    },
+    {
+      "id": "python/Magnet",
+      "title": "Magnet",
+      "zhTitle": "电磁铁",
+      "sha256": "80eaf0530bbed60e28d32b7cc727390c7bff9d326d8aa1ea2c30d8b316db134d"
+    },
+    {
+      "id": "python/Micropython_libraries",
+      "title": "MicroPython Libraries",
+      "zhTitle": "MicroPython 库",
+      "sha256": "b43432b4f48b1d04f6b7d86762bb947811046261cf7b81c3de94046b5a1b3326"
+    },
+    {
+      "id": "python/Motion/index",
+      "title": "Motion",
+      "zhTitle": "运动控制",
+      "sha256": "090676a0fdefc0c9185abcbcd423b2167b4d00db884d403bb7a62128ea691af1"
+    },
+    {
+      "id": "python/Motion/mc55",
+      "title": "Motor Controller 55",
+      "zhTitle": "55 电机控制器",
+      "sha256": "a36a9cf51542199e7a55a02ec735912665326316d5d932abec0a376a30428bcf"
+    },
+    {
+      "id": "python/Motion/motor_393",
+      "title": "Motor 393",
+      "zhTitle": "393 电机",
+      "sha256": "c4dd45aff6e74ac9e4ce24fc23b9099df70e70dc99042b544ac1ed7c89afa4d0"
+    },
+    {
+      "id": "python/Motion/motor_and_motor_group",
+      "title": "Motor and Motor Group",
+      "zhTitle": "电机与电机组",
+      "sha256": "88f629eb83b23413b9918238831d6d71d38e28840956b039a3e0135ec87c621d"
+    },
+    {
+      "id": "python/Motion/servo_motor",
+      "title": "Servo Motor",
+      "zhTitle": "舵机",
+      "sha256": "535b1bcb79b422729e3b909e35c8059ff5c6719ea02bc7665f2d870c78badb0d"
+    },
+    {
+      "id": "python/Motion/victor_motor",
+      "title": "Victor Motor",
+      "zhTitle": "Victor 电机",
+      "sha256": "d7679caaffd0e445b24d60f20cd380c349f0ae5129a9475cc2a3c8ea966ec16c"
+    },
+    {
+      "id": "python/Pneumatics/cte_pneumatics",
+      "title": "CTE Pneumatics",
+      "zhTitle": "CTE 气动装置",
+      "sha256": "1ddc6492d2b25a001213174550ee570d9a43ec283af930f80c8abb58a15b1bf5"
+    },
+    {
+      "id": "python/Pneumatics/index",
+      "title": "Pneumatics",
+      "zhTitle": "气动装置",
+      "sha256": "0560a29655ddc1793621ca29e2469e53ecd7f9123611089d437dc5b144cba378"
+    },
+    {
+      "id": "python/Pneumatics/v5_pneumatics",
+      "title": "V5 Pneumatics",
+      "zhTitle": "V5 气动装置",
+      "sha256": "c1a2840fcac8f8def9c1b96d450163a8fd2dffcd24a3af7ef3e3edb1445b5ddb"
+    },
+    {
+      "id": "python/SDcard",
+      "title": "SD Card",
+      "zhTitle": "SD 卡",
+      "sha256": "48f5c89c5c01781cd6ea0fd49c3cb75a4c792efb62e55dd118f4b662bfcd989b"
+    },
+    {
+      "id": "python/Screen",
+      "title": "Screen",
+      "zhTitle": "屏幕",
+      "sha256": "e7638efc0b6d5733e15231d0c1447b57456f0cebf2ebef6a65e9959cb1791490"
+    },
+    {
+      "id": "python/Sensing/Battery",
+      "title": "V5 Robot Battery",
+      "zhTitle": "V5 机器人电池",
+      "sha256": "631d1cd4d4d7cd95081716a3edb0773fc257ab8bdd36276821dbb8c98b7a2b48"
+    },
+    {
+      "id": "python/Sensing/distance-sensor",
+      "title": "Distance Sensor",
+      "zhTitle": "距离传感器",
+      "sha256": "3b65ae088a9351fbf281164dc9e801086851237aa675084cd9a048350d1e8c08"
+    },
+    {
+      "id": "python/Sensing/gps-sensor",
+      "title": "GPS Sensor",
+      "zhTitle": "GPS 定位传感器",
+      "sha256": "0993d61a2e308729573ac82bca9b9897f93327607c1a45cc30e9af4a6909d03d"
+    },
+    {
+      "id": "python/Sensing/index",
+      "title": "Sensing",
+      "zhTitle": "传感器",
+      "sha256": "a9b80d34a0a769170e254cf6b5de5c3a7ca0dc4a7151a63a6bdb7fbe82081007"
+    },
+    {
+      "id": "python/Sensing/optical-sensor",
+      "title": "Optical Sensor",
+      "zhTitle": "光学传感器",
+      "sha256": "4a6f23bfc1d47ebf55dea5515d3bd32215605f89bebb2bcd1a77158da2cee7d2"
+    },
+    {
+      "id": "python/Sensing/rotation-sensor",
+      "title": "Rotation Sensor",
+      "zhTitle": "旋转传感器",
+      "sha256": "7e787f13e1a4860d16f1b5267e93cbba781d46c0166db7cb468e304db84f5577"
+    },
+    {
+      "id": "python/Sound",
+      "title": "Sound",
+      "zhTitle": "声音",
+      "sha256": "e050d7ad2007c02d0db53e39f2a033ef68006ae7c1aa6a2a9af0ddc7feeb729e"
+    },
+    {
+      "id": "python/VEXlink/MessageLink",
+      "title": "MessageLink",
+      "zhTitle": "消息通信",
+      "sha256": "952bd8bb443b1e4a8aa3d9282ab5b36817c9910ddbca90e1650c703e02ed362b"
+    },
+    {
+      "id": "python/VEXlink/SerialLink",
+      "title": "SerialLink",
+      "zhTitle": "串行通信",
+      "sha256": "eedb62f0e877144f8c8c2c5d1b63fc1fc0cc8e19679899689c5899bdc5075444"
+    },
+    {
+      "id": "python/VEXlink/index",
+      "title": "VEXlink",
+      "zhTitle": "VEXlink 通信",
+      "sha256": "b21e7697ee6c20cc5d97265bff4d1968838d1839f0b8a2f3a228607315f8869a"
+    },
+    {
+      "id": "python/Vision/AiVision",
+      "title": "AI Vision",
+      "zhTitle": "AI 视觉传感器",
+      "sha256": "a0bbccc4ab173b6147e7af1c85ec25ba1dfe94f803ebfab9dfff593b13b79a95"
+    },
+    {
+      "id": "python/Vision/Vision",
+      "title": "Vision",
+      "zhTitle": "视觉设备",
+      "sha256": "1a1eaafe9dc8924f99778a4dfe7546ab2da1b6b23b933aa18c37763217905812"
+    },
+    {
+      "id": "python/Vision/index",
+      "title": "Vision",
+      "zhTitle": "视觉设备",
+      "sha256": "d23fdc85bcc23958250e42481cfebd0f22d4ea1d17db0df62dea45e686ace8b2"
+    },
+    {
+      "id": "python/index",
+      "title": "Python",
+      "zhTitle": "Python 参考指南",
+      "sha256": "1e24b792875907685f230d097fed36d92c8b8126f303bacf850def60a3f0596d"
     }
   ]
 }

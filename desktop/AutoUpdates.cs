@@ -110,7 +110,7 @@ internal sealed class DocumentationStore {
     private static bool SafeName(string name) {
         return name!=null&&(Regex.IsMatch(name,@"^[A-Za-z0-9_-]+\.json$")||Regex.IsMatch(name,@"^media/[A-Za-z0-9_-]+\.(png|jpg|jpeg|gif|webp|svg)$"));
     }
-    private static void Validate(string path,DocumentPackage manifest,CancellationToken token) {
+    private void Validate(string path,DocumentPackage manifest,CancellationToken token) {
         if(manifest==null||manifest.format!=1||!UpdateFiles.IsHash(manifest.snapshotId)||manifest.documentCount<1||manifest.documentCount>2000||manifest.files==null||manifest.files.Length>6000)throw new InvalidDataException("invalid-package");
         var names=new HashSet<string>(StringComparer.OrdinalIgnoreCase);long total=0;
         foreach(var file in manifest.files) {
@@ -122,13 +122,22 @@ internal sealed class DocumentationStore {
         if(!names.Contains("catalog.json")||!names.Contains("update-manifest.json"))throw new InvalidDataException("incomplete-package");
         var catalog=UpdateFiles.Json.Deserialize<LibraryCatalog>(File.ReadAllText(Path.Combine(path,"catalog.json")));
         var baseline=UpdateFiles.Json.Deserialize<DocumentationSnapshot>(File.ReadAllText(Path.Combine(path,"update-manifest.json")));
-        if(catalog.snapshotId!=manifest.snapshotId||baseline.snapshotId!=manifest.snapshotId||baseline.snapshotDate!=manifest.snapshotDate||catalog.documents.Length!=manifest.documentCount||baseline.documents.Count!=manifest.documentCount)throw new InvalidDataException("incomplete-library");
+        if(catalog.snapshotId!=manifest.snapshotId||baseline.snapshotId!=manifest.snapshotId||baseline.snapshotDate!=manifest.snapshotDate||!Regex.IsMatch(manifest.snapshotDate??"",@"^\d{4}-\d{2}-\d{2}$")||catalog.documents.Length!=manifest.documentCount||baseline.documents.Count!=manifest.documentCount)throw new InvalidDataException("incomplete-library");
         var ids=new HashSet<string>();var keys=new HashSet<string>();
         foreach(var entry in catalog.documents) {
             if(string.IsNullOrWhiteSpace(entry.id)||!ids.Add(entry.id)||!keys.Add(entry.key)||!names.Contains(entry.key+".json")||string.IsNullOrWhiteSpace(entry.title)||string.IsNullOrWhiteSpace(entry.zhTitle))throw new InvalidDataException("invalid-catalog");
             var page=UpdateFiles.Json.Deserialize<LibraryPage>(File.ReadAllText(Path.Combine(path,entry.key+".json")));
             if(page.id!=entry.id||string.IsNullOrWhiteSpace(page.en)||string.IsNullOrWhiteSpace(page.zh))throw new InvalidDataException("incomplete-translation");
         }
+        var sourceIds=new HashSet<string>(StringComparer.Ordinal);
+        foreach(var entry in baseline.documents)
+            if(!sourceIds.Add(entry.id??"")||!Regex.IsMatch(entry.id??"",@"^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*$")||!UpdateFiles.IsHash(entry.sha256))throw new InvalidDataException("incomplete-library");
+        if(!sourceIds.SetEquals(ids))throw new InvalidDataException("incomplete-library");
+        // A pre-1.3 C++-only feed can be valid and even have a newer date. It must
+        // not hide a language section shipped by the current application.
+        var embedded=UpdateFiles.Json.Deserialize<LibraryCatalog>(File.ReadAllText(Path.Combine(bundled,"catalog.json")));
+        foreach(string required in new[]{"index","python/index"})
+            if(embedded.documents.Any(entry=>entry.id==required)&&!ids.Contains(required))throw new InvalidDataException("incomplete-library");
     }
     internal bool Install(byte[] zip,CancellationToken token) {
         Directory.CreateDirectory(root);string staging=Path.Combine(root,"staging-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(staging);
@@ -219,6 +228,7 @@ internal sealed class AutomaticUpdater {
     internal static bool IsUpdateLocation(string data,string target,string localData) {
         string directory=Path.GetDirectoryName(Path.GetFullPath(target));
         return string.Equals(Path.GetFullPath(data),Path.Combine(localData,"V5 Atlas"),StringComparison.OrdinalIgnoreCase)
+            || string.Equals(Path.GetFullPath(data),Path.Combine(localData,"V5 Atlas User"),StringComparison.OrdinalIgnoreCase)
             || string.Equals(Path.GetFullPath(data),Path.Combine(directory,".v5-atlas"),StringComparison.OrdinalIgnoreCase);
     }
     internal static void Apply(int processId) {

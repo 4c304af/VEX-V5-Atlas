@@ -4,7 +4,16 @@ import hashlib,json
 
 root=Path(__file__).resolve().parents[1]
 snapshot=json.loads((root/'sources/manifest.json').read_text(encoding='utf-8'))
+python_file=root/'sources/python-manifest.json'
+if python_file.exists():
+    python=json.loads(python_file.read_text(encoding='utf-8'))
+    snapshot['documents']+=python['documents']
+    snapshot['snapshotDate']=max(snapshot['snapshotDate'],python['snapshotDate'])
 catalog=json.loads((root/'public/docs/catalog.json').read_text(encoding='utf-8'))
+if len({entry['id'] for entry in snapshot['documents']})!=len(snapshot['documents']):raise ValueError('Duplicate source ID')
+if len({entry['id'] for entry in catalog['documents']})!=len(catalog['documents']):raise ValueError('Duplicate catalog ID')
+if {entry['id'] for entry in snapshot['documents']}!={entry['id'] for entry in catalog['documents']}:raise ValueError('Rebuild both language catalogs before packaging')
+if catalog['snapshotDate']!=snapshot['snapshotDate']:raise ValueError('Catalog date differs from the combined source snapshot; rebuild both language catalogs')
 titles={entry['id']:entry['zhTitle'] for entry in catalog['documents']}
 documents=[]
 for entry in snapshot['documents']:
@@ -22,4 +31,4 @@ target.write_text(json.dumps({'schemaVersion':1,'snapshotId':snapshot_id,'snapsh
                              'documents':documents},ensure_ascii=False,indent=2),encoding='utf-8')
 catalog['snapshotId']=snapshot_id
 (root/'public/docs/catalog.json').write_text(json.dumps(catalog,ensure_ascii=False),encoding='utf-8')
-print('Prepared normalized update baseline:',len(documents),'C++ documents')
+print('Prepared normalized update baseline:',len(documents),'C++ / Python documents')

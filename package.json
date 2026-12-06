@@ -1,8 +1,8 @@
 {
   "name": "v5atlas",
   "productName": "V5 Atlas",
-  "version": "1.2.1",
-  "description": "VEX V5 C++ bilingual offline reference",
+  "version": "1.3.0",
+  "description": "VEX V5 C++ and Python bilingual offline reference",
   "author": "4c304af",
   "private": true,
   "type": "module",

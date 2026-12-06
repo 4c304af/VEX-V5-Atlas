@@ -38,7 +38,7 @@ def main():
             assert result.get('ok'), result
             print('PASS native WKWebView:', phase, result)
     assert before == fingerprints(app.parent), 'Startup wrote into or beside the application bundle'
-    print('PASS universal native startup, offline corpus/search, clipboard, bilingual C++, colors/bookmarks after process restart, and unchanged application directory')
+    print('PASS universal native startup, offline corpus/search, clipboard, bilingual C++ and Python, colors/bookmarks after process restart, and unchanged application directory')
 
 
 if __name__ == '__main__':

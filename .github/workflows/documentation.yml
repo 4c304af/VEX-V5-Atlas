@@ -21,15 +21,19 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r tools/requirements-docs.txt
+      - run: python tools/test_doc_links.py
       - run: python tools/import_docs.py --refresh
+      - run: python tools/import_python.py --refresh
       - name: Detect source changes
         id: changed
         shell: pwsh
         run: |
-          $changed = [bool](git diff --name-only -- sources/en sources/manifest.json)
+          $changed = [bool](git diff --name-only -- sources/en sources/manifest.json sources/python-manifest.json)
           "changed=$($changed.ToString().ToLowerInvariant())" >> $env:GITHUB_OUTPUT
       - if: steps.changed.outputs.changed == 'true'
         run: python tools/build_docs.py
+      - if: steps.changed.outputs.changed == 'true'
+        run: python tools/build_docs.py --python
       - run: python tools/prepare_update_manifest.py
       - run: python tools/verify_docs.py
       - run: python tools/package_docs.py
@@ -39,8 +43,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sources/en sources/manifest.json sources/translation-cache.json public/docs
-          git commit -m "Synchronize official VEX V5 C++ documentation"
+          git add sources/en sources/manifest.json sources/python-manifest.json sources/translation-cache.json sources/python-translation-cache.json public/docs
+          git commit -m "Synchronize official VEX V5 C++ and Python documentation"
           git push origin HEAD:main
       - run: python tools/publish_docs_feed.py
         env:

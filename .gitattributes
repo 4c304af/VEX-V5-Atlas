@@ -1,5 +1,6 @@
 * text=auto eol=lf
-/sources/en/** -text
+# Preserve imported official source snapshots, including their original whitespace.
+/sources/en/** -text -whitespace
 *.png -text
 *.jpg -text
 *.jpeg -text

@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import {readFileSync} from 'node:fs';
+const cppCount=JSON.parse(readFileSync('public/docs/catalog.json','utf8')).documents.filter((d:{id:string})=>!d.id.startsWith('python/')).length;
 
 test('offline library, Chinese search, function jump, and unchanged C++ clipboard',async({page,context})=>{
   const failures:string[]=[];const remote:string[]=[];
@@ -6,9 +8,9 @@ test('offline library, Chinese search, function jump, and unchanged C++ clipboar
   page.on('request',r=>{if(!r.url().startsWith('http://127.0.0.1:5185')&&!r.url().startsWith('data:'))remote.push(r.url());});
   await context.grantPermissions(['clipboard-read','clipboard-write']);
   await page.goto('/');
-  await expect(page).toHaveTitle('V5 Atlas · VEX V5 C++ API');
+  await expect(page).toHaveTitle('V5 Atlas · VEX V5 C++ / Python API');
   await expect(page.locator('.brand')).toContainText('V5 Atlas');
-  await expect(page.locator('.stats-strip')).toContainText('66');
+  await expect(page.locator('.stats-strip')).toContainText(String(cppCount));
   await page.keyboard.press('Control+k');
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.getByRole('textbox',{name:'搜索 API'}).fill('spinFor');
@@ -56,7 +58,7 @@ test('language, theme, bookmarks, history, and preferences survive restart',asyn
 
 test('all categories filter correctly, empty search recovers, and internal links stay local',async({page})=>{
   await page.goto('/#library');
-  await expect(page.locator('.document-card')).toHaveCount(66);
+  await expect(page.locator('.document-card')).toHaveCount(cppCount);
   await page.locator('.filter-chips').getByRole('button',{name:'智能端口设备',exact:true}).click();
   await expect(page.locator('.document-card')).toHaveCount(8);
   await page.getByRole('textbox',{name:'筛选文档'}).fill('zzzz-no-result');

@@ -35,7 +35,8 @@ try{
   const errors=[],remote=[];
   page.on('pageerror',e=>errors.push(e.message));
   page.on('request',r=>{if(!r.url().startsWith('https://v5-atlas.local/'))remote.push(r.url());});
-  assert.match(await page.locator('.stats-strip').innerText(),/66/);
+  const corpus=JSON.parse(readFileSync(path.join(root,'public/docs/catalog.json'),'utf8'));
+  assert.match(await page.locator('.stats-strip').innerText(),new RegExp(String(corpus.documents.filter(d=>!d.id.startsWith('python/')).length)));
   assert.equal(await page.evaluate(()=>typeof window.atlasDesktop.openSource),'function');
   await page.screenshot({path:path.join(capture,`desktop-${version}-home.png`)});
   // Simulate loss of network without changing the user's system settings.
@@ -55,6 +56,17 @@ try{
   await page.locator('.main-scroll').evaluate(el=>el.scrollTo(0,0));
   await page.screenshot({path:path.join(capture,`desktop-${version}-bilingual.png`)});
   assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
+  await page.evaluate(()=>{location.hash='#python';});
+  await page.locator('.document-card').first().waitFor();
+  assert.equal(await page.locator('.document-card').count(),66);
+  await page.getByRole('textbox',{name:'筛选文档'}).fill('drivetrain');
+  await page.locator('.document-card').filter({hasText:'Drivetrain'}).first().locator('.document-open').click();
+  await page.locator('.doc-content pre code').first().waitFor();
+  assert.equal(await page.locator('pre').first().getAttribute('data-code-language'),'Python');
+  await page.locator('.copy-code').first().click();
+  await page.getByRole('status').filter({hasText:'代码已复制'}).waitFor();
+  assert.match(await page.locator('.snapshot-chip').innerText(),/Python/);
+  await page.screenshot({path:path.join(capture,`desktop-${version}-python.png`)});
   await page.evaluate(()=>{location.hash='#rules';});
   await page.locator('.rules-hero').waitFor();
   assert.equal(await page.locator('.rule-section-card').count(),12);

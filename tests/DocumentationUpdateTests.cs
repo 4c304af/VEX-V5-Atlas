@@ -57,6 +57,18 @@ internal static class DocumentationUpdateTests {
         Assert(r.status=="current"&&r.checkedCount==2&&r.changes.Count==0,"Unchanged sources, BOM/CRLF normalization, C++ filtering, and manifest roundtrip: "+serializer.Serialize(r));
         Console.WriteLine("PASS equivalent sources and canonical line endings");
 
+        var pythonBaseline=Snapshot(baseline.documents[0],baseline.documents[1],Document("python/index","Python",Root));
+        f=Fetcher();f.Pages["_sources/home/python/index.md.txt"]=Root;
+        r=await Check(f,pythonBaseline);
+        Assert(r.status=="current"&&r.checkedCount==3,"Python baseline was not checked independently");
+        f.Pages["_sources/home/python/index.md.txt"]=Root+"Python change.\n";
+        r=await Check(f,pythonBaseline);
+        Assert(r.changes.Count==1&&r.changes[0].id=="python/index"&&r.changes[0].source=="https://api.vex.com/v5/home/python/index.html","Python source URL collided with C++");
+        f.Pages["searchindex.js"]=Index("index","C++","Motors/Motor","Motor").Replace("home/python/index","home/blocks/index");
+        r=await Check(f,pythonBaseline);
+        Assert(r.status=="error"&&r.errorCode=="invalid-index","Missing Python root was treated as mass removal");
+        Console.WriteLine("PASS separate Python paths, change detection and incomplete index rejection");
+
         f=Fetcher();f.Pages["searchindex.js"]=Index("index","C++","Motors/Motor","Motor","Sensors/New","New sensor");
         f.Pages["_sources/home/cpp/Motors/Motor.md.txt"]=Motor+"New overload: spin(reverse).\n";
         f.Pages["_sources/home/cpp/Sensors/New.md.txt"]="# New sensor\n\nA newly documented sensor.\n";

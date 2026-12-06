@@ -1,12 +1,12 @@
 # v5atlas
 
-**V5 Atlas** 是 VEX V5 C++ 中英双语离线桌面阅读器，采用 Material 3 Expressive 风格界面，包含 66 篇文档、示例代码和 56 张本地配图。
+**V5 Atlas** 是 VEX V5 C++ / Python 中英双语离线桌面阅读器，采用 Material 3 Expressive 风格界面，收录 68 篇 C++ 文档、66 篇 Python 文档和 66 张本地配图。
 
 发布者：**4c304af**。
 
-A bilingual, offline Windows and macOS desktop reference for the VEX V5 C++ API, with a Material 3 Expressive interface and automatic documentation synchronization.
+A bilingual, offline Windows and macOS desktop reference for the VEX V5 C++ and Python APIs, with a Material 3 Expressive interface and automatic documentation synchronization.
 
-[下载 Windows 和 macOS 版本](https://github.com/4c304af/VEX-V5-Atlas/releases/latest) · [官方 C++ API](https://api.vex.com/v5/home/cpp/index.html) · [第三方内容说明](THIRD_PARTY_NOTICES.md)
+[下载 Windows 和 macOS 版本](https://github.com/4c304af/VEX-V5-Atlas/releases/latest) · [官方 C++ API](https://api.vex.com/v5/home/cpp/index.html) · [官方 Python API](https://api.vex.com/v5/home/python/index.html) · [第三方内容说明](THIRD_PARTY_NOTICES.md)
 
 ![V5 Atlas 概览](docs/images/overview.png)
 
@@ -19,6 +19,14 @@ A bilingual, offline Windows and macOS desktop reference for the VEX V5 C++ API,
 快捷键 `Ctrl+K` 打开全文搜索。顶部可切换中文、English 和中英对照。中文为机器辅助翻译，并进行了术语统一和重点语义校订；英文原文随包保留。
 
 在“偏好设置 → 外观”中可选择预设强调色，或用取色器、十六进制颜色值自由调色，实时预览并自动保存。强调色会随深浅主题调整文字与按钮对比度；可点击“恢复默认”还原。界面已精简宣传语和重复说明，并修复深色模式下标题、辅助文字与代码高亮的可读性。
+
+### Python API（1.3.0）
+
+左侧“Python API”是独立文档库，按传动系统、电机、主控器、遥控器、传感器、视觉设备、三线设备、气动装置、程序逻辑、MicroPython 库等分类浏览全部 66 篇官方 Python 文档。查阅 Python API 无需安装 Python 解释器。C++ API 保留独立入口；顶部“中 / EN / 对照”控制阅读语言，与编程语言分区分别选择。
+
+全文搜索随当前 API 分区切换。Python 代码采用 Python 语法高亮并保持原文，支持复制、收藏、历史记录、离线内部链接及本地配图。收藏与历史可同时保存两种编程语言的文档，并显示对应语言标记。
+
+Python 中文为机器辅助、术语统一及重点语义校订的参考译文，完整英文随包保留，尚未逐句人工审定。新增文档沿用双语文档包更新流程；含 Python 的文档包要求应用 1.3.0 或更新版本。首次升级建议下载新版程序，以获得完整分区界面和内置文档。
 
 ### macOS
 
@@ -36,20 +44,20 @@ Mac 版支持经过哈希校验的双语文档包自动同步，以及官方原�
 
 打开左侧“文档更新”，点击“立即同步并检查新版”，也可以保持默认的自动检查设置。
 
-- **文档自动加入**：仓库工作流每小时检查官方 C++ 索引和 Markdown。发现变化后，生成包含英文、中文、代码和图片的独立文档包。应用默认在启动时及每 6 小时检查更新，整包校验通过后切换文档库，新增页面立即进入搜索，无需重装。
+- **文档自动加入**：仓库工作流每小时检查官方 C++ / Python 索引和 Markdown。发现变化后，生成包含英文、中文、代码和图片的独立文档包。应用默认在启动时及每 6 小时检查更新，整包校验通过后切换文档库，新增页面立即进入搜索，无需重装。
 - **中英同步**：新内容沿用构建阶段的翻译缓存、术语保护和重点语义校订规则，保留代码、链接及数字，新页面标题也会翻译。自动译文没有逐页人工复核，可随时与英文对照；翻译或校验失败时不会发布不完整的包。
 - **程序自更新**：从本仓库最新正式 Release 下载新版，校验哈希与文件版本。就绪后导航栏显示“新版”，在更新页点击“重启并更新”完成替换，程序旁保留 `.previous` 旧版备份。1.0.2 及以前需先手动下载一次 1.1.0。
 - **离线与恢复**：下载失败或取消时保留原文档；启动时发现快照损坏可退回上一份可用快照或内置文档。收藏、阅读记录和偏好独立保存。两个自动更新开关可分别关闭，更新使用系统代理设置。
 
 文档包发布在 `documentation-latest` 预发布中，与程序正式版本分开。GitHub 定时调度、翻译及网络可能延迟，官方变化不会瞬间出现在应用中。无变化时跳过重复文档包下载。查阅、搜索和复制代码仍可离线使用。
 
-English: The repository checks official C++ documentation hourly and builds verified bilingual data packages. The app checks at startup and every six hours, adds new pages without reinstalling, and keeps existing documents on failure. Application updates are downloaded separately; choose **Restart and update** when ready. Both automatic checks can be disabled. New translations are machine-assisted with English retained for comparison.
+English: The repository checks official C++ and Python documentation hourly and builds verified bilingual data packages. The app checks at startup and every six hours, adds new pages without reinstalling, and keeps existing documents on failure. Application updates are downloaded separately; choose **Restart and update** when ready. Both automatic checks can be disabled. New translations are machine-assisted with English retained for comparison.
 
 ![自动更新界面](docs/images/automatic-updates.png)
 
 ## 官方原文核对
 
-在左侧打开“文档更新”，点击“立即检查”。应用通过系统代理设置连接 `api.vex.com`，读取官方 C++ 索引及原始 Markdown，以内容哈希识别新增、修改与移除的页面。换行格式与 UTF-8 BOM 不会触发误报。
+在左侧打开“文档更新”，点击“立即检查”。应用通过系统代理设置连接 `api.vex.com`，读取官方 C++ / Python 索引及原始 Markdown，以内容哈希识别新增、修改与移除的页面。换行格式与 UTF-8 BOM 不会触发误报。
 
 检查支持进度显示、取消、变化分类筛选和官方原文链接；结果保存在当前阅读配置中，断网仍可查看。读取失败的页面会标为未完成核对。逐页核对由手动触发，自动同步检查发布好的双语包。
 
@@ -76,7 +84,7 @@ npm run setup:windows
 npm run package
 ```
 
-`setup:windows` 从 Microsoft NuGet 下载固定版本的构建 SDK，校验 SHA-256 后解压到 `build/webview2/sdk`，不会安装系统软件。`package` 生成 `release/V5-Atlas-1.2.1-Windows-x64.exe` 、`release/SHA256SUMS.txt` 和独立文档包 `release/V5-Atlas-documents.zip`。
+`setup:windows` 从 Microsoft NuGet 下载固定版本的构建 SDK，校验 SHA-256 后解压到 `build/webview2/sdk`，不会安装系统软件。`package` 生成 `release/V5-Atlas-1.3.0-Windows-x64.exe` 、`release/SHA256SUMS.txt` 和独立文档包 `release/V5-Atlas-documents.zip`。
 
 ```powershell
 npm run dev
@@ -134,3 +142,5 @@ npm run test:mac
 中文为 Codex 撰写的**条款要点译解，非逐句全文翻译**。英文提取正文及官方原页保留完整细则、图表与违规备注，赛事判定以官方手册和官方 Q&A 为准。当前规则快照发布于 2026-10-08，不含实时 Q&A；规则快照随程序版本更新，API 文档包的自动同步不修改赛事赛季。
 
 维护规则：安装 `tools/requirements-rules.txt`，执行 `python tools/build_rules.py` 和 `python tools/verify_rules.py`。`sources/rules-manifest.json` 固定官方 PDF 哈希，`sources/rules-editorial.txt` 保存中文要点；源文件发生变化时导入会停止，需先重新审核译解和章节边界。
+
+Python 维护：运行 `python tools/import_python.py --refresh` 导入官方源文件，再运行 `python tools/build_docs.py --python` 构建新增分区。`sources/python-manifest.json` 保存来源与哈希，`sources/python-translation-cache.json` 保存可离线复现的译文，`sources/python-editorial.json` 保存重点语义校订。常规构建使用已提交的成品与缓存，无需安装或运行翻译模型。新增未缓存内容无法完整翻译时，更新构建会失败并保留原发布包。

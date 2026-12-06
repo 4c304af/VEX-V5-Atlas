@@ -63,7 +63,7 @@ final class AtlasApp: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKU
             webView.underPageBackgroundColor = .windowBackgroundColor
             window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1440, height: 920),
                               styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
-            window.title = "V5 Atlas · VEX V5 C++ API"; window.minSize = NSSize(width: 920, height: 680)
+            window.title = "V5 Atlas · VEX V5 C++ / Python API"; window.minSize = NSSize(width: 920, height: 680)
             window.isReleasedWhenClosed = false; window.contentView = webView
             window.setFrameAutosaveName("V5Atlas.MainWindow")
             window.center(); createMenu(); window.makeKeyAndOrderFront(nil)

@@ -8,6 +8,8 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from markdown_it import MarkdownIt
 from bs4 import BeautifulSoup, NavigableString
 import requests, re, json, hashlib, time, html, posixpath, threading
+import argparse
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public' / 'docs'
@@ -19,7 +21,7 @@ LOCK = threading.Lock()
 MD = MarkdownIt('commonmark', {'html': True}).enable('table')
 
 TITLES = {
- 'C++':'C++ 参考指南', 'Drivetrain':'传动系统', 'smartdrive':'智能传动系统',
+ 'C++':'C++ 参考指南', 'Python':'Python 参考指南', 'Drivetrain':'传动系统', 'smartdrive':'智能传动系统',
  'Motors and Motor Controllers':'电机与电机控制器','Motor and Motor Group':'电机与电机组',
  'Motor Controller 55':'55 电机控制器','Motor 393 (Motor Controller 29)':'393 电机（29 电机控制器）',
  'Servo Motor':'舵机','Victor 883 Motor':'Victor 883 电机','Controller':'遥控器',
@@ -41,6 +43,13 @@ TITLES = {
  'CTE Workcell':'CTE 工作站','CTE Arm':'CTE 机械臂','Object Sensor':'物体检测传感器',
  'Signal Tower':'信号灯塔'
 }
+TITLES.update({'Addressable LED':'可寻址 LED 灯带','Analog':'模拟输入','6-Axis Arm':'六轴机械臂',
+ 'Command Help':'命令帮助','Inertial':'惯性传感器','String Formatting':'字符串格式',
+ 'Magnet':'电磁铁','MicroPython Libraries':'MicroPython 库','Motion':'运动控制',
+ 'Motor 393':'393 电机','Victor Motor':'Victor 电机','CTE Pneumatics':'CTE 气动装置',
+ 'V5 Pneumatics':'V5 气动装置','SD Card':'SD 卡','V5 Robot Battery':'V5 机器人电池',
+ 'Sensing':'传感器','Sound':'声音','MessageLink':'消息通信','SerialLink':'串行通信',
+ 'AI Vision':'AI 视觉传感器','Vision':'视觉设备','Pulse Width Modulation (PWM)':'脉宽调制（PWM）'})
 HEADINGS = {**TITLES,
  'Introduction':'概述','Derived Classes':'派生类','Class Constructors':'构造函数',
  'Class Constructor':'构造函数','Constructors':'构造函数','Constructor':'构造函数',
@@ -132,7 +141,7 @@ def compile_doc(entry):
             dest = posixpath.normpath(posixpath.join(posixpath.dirname(entry['id']),path))
             dest = re.sub(r'\.(md|html)$','',dest)
             if dest in DOC_IDS: a['href'] = '#doc/'+dest+('#'+anchor if anchor else '')
-            else: a['href'] = 'https://api.vex.com/v5/home/cpp/'+dest+'.html'+('#'+anchor if anchor else '')
+            else: a['href'] = 'https://api.vex.com/v5/home/'+(dest if dest.startswith('python/') else 'cpp/'+dest)+'.html'+('#'+anchor if anchor else '')
     for img in soup.find_all('img',src=True):
         src = img['src']
         url = 'https://api.vex.com/v5/_images/'+src.rsplit('/',1)[-1] if src.startswith('/_static/') else src
@@ -142,6 +151,42 @@ def compile_doc(entry):
         img['src'] = './docs/media/'+filename
         img['loading'] = 'lazy'
     return soup, headings
+
+def repair_python_links(soup, document_id, headings):
+    """Resolve upstream Python aliases after translation, preserving cache keys.
+
+    Source MyST often uses hyphens where headings contain underscores, and a few
+    absolute /home/python links were written for Sphinx rather than this reader.
+    Only existing offline pages and uniquely matching headings are rewritten.
+    """
+    def anchor_for(target, anchor):
+        available=headings.get(target,set())
+        if not anchor or anchor in available:return anchor
+        aliases={('python/3-wire/light-sensor','light-1'):'light',
+                 ('python/Logic/Events','class-constructors'):'create-an-event',
+                 ('python/Logic/Events','using-events-with-parameters'):'register-functions-to-an-event'}
+        alias=aliases.get((target,anchor))
+        if alias in available:return alias
+        normalized=anchor.replace('_','').replace('-','')
+        matches=[value for value in available if value.replace('_','').replace('-','')==normalized]
+        return matches[0] if len(matches)==1 else anchor
+    for link in soup.find_all('a',href=True):
+        reference=link['href'];target=None;anchor=''
+        if reference.startswith('#doc/'):
+            target,_,anchor=reference[5:].partition('#')
+        elif reference.startswith('#'):
+            link['href']='#'+anchor_for(document_id,reference[1:]);continue
+        else:
+            parsed=urlsplit(reference)
+            if parsed.netloc not in ['', 'api.vex.com']:continue
+            path=parsed.path.replace('/v5/home/cpp//home/','/v5/home/')
+            match=re.fullmatch(r'(?:/v5)?/home/(cpp|python)/(.+?)(?:\.(?:md|html))?',path)
+            if match:
+                language,page=match.groups()
+                target=('python/' if language=='python' else '')+page
+                anchor=parsed.fragment
+        if target in headings:
+            link['href']='#doc/'+target+('#'+anchor_for(target,anchor) if anchor else '')
 
 def translate_texts(texts):
     # A delimiter with no linguistic meaning keeps API paragraphs independent.
@@ -225,7 +270,7 @@ def correct_terminology(fragment, english):
         if value!=str(node):node.replace_with(value)
     return str(soup)
 
-def main():
+def main(export_pending=False):
     OUT.mkdir(parents=True,exist_ok=True)
     compiled = []
     pending = {}
@@ -253,6 +298,10 @@ def main():
                 key=hashlib.sha256(el.decode_contents().encode()).hexdigest()
                 if key in CACHE: CACHE[key]=correct_terminology(CACHE[key],el.get_text(' ',strip=True))
     print('Unique translation fragments pending:',len(pending),flush=True)
+    if export_pending:
+        target=ROOT/'build/python-pending.json';target.parent.mkdir(exist_ok=True)
+        target.write_text(json.dumps(pending,ensure_ascii=False,indent=2),encoding='utf-8')
+        return
     batches=[]; batch=[]; size=0
     for key,inner in pending.items():
         content,protected=prepare_fragment(inner)
@@ -275,6 +324,15 @@ def main():
             CACHE.update(future.result()); save_cache()
             if n%10==0 or n==len(batches): print(f'Translated batch {n}/{len(batches)}',flush=True)
     catalog=[]
+    snapshot_date=MANIFEST['snapshotDate']
+    target_headings={entry['id']:{h['id'] for h in headings} for entry,_,headings in compiled}
+    previous_catalog=OUT/'catalog.json'
+    if previous_catalog.exists():
+        for entry in json.loads(previous_catalog.read_text(encoding='utf-8'))['documents']:
+            target_headings.setdefault(entry['id'],{h['id'] for h in entry['headings']})
+    if MANIFEST.get('origin','').endswith('/python/index.html'):
+        catalog=[e for e in json.loads((OUT/'catalog.json').read_text(encoding='utf-8'))['documents'] if not e['id'].startswith('python/')]
+        snapshot_date=max(snapshot_date,json.loads((ROOT/'sources/manifest.json').read_text(encoding='utf-8'))['snapshotDate'])
     for entry,en_soup,headings in compiled:
         zh_soup=BeautifulSoup(str(en_soup),'html.parser')
         blocks=[el for el in zh_soup.find_all(True) if needs_translation(el)]
@@ -289,17 +347,24 @@ def main():
             h['zh']=node.get_text(' ',strip=True) if node else h['en']
         if zh_soup.h1 and entry['title'] in TITLES: zh_soup.h1.string=TITLES[entry['title']]
         zh_title=TITLES.get(entry['title'],zh_soup.h1.get_text(' ',strip=True) if zh_soup.h1 else entry['title'])
+        if entry['id'].startswith('python/'):
+            repair_python_links(en_soup,entry['id'],target_headings)
+            repair_python_links(zh_soup,entry['id'],target_headings)
         key=entry['id'].replace('/','--')
         doc={'id':entry['id'],'en':str(en_soup),'zh':str(zh_soup),'headings':headings}
         (OUT/(key+'.json')).write_text(json.dumps(doc,ensure_ascii=False),encoding='utf-8')
         group=entry['id'].split('/')[0] if '/' in entry['id'] else 'Essentials'
+        if entry['id'].startswith('python/'):
+            path=entry['id'][7:];first=path.split('/')[0]
+            mapping={'Motion':'Motors_and_MotorControllers','3-wire':'3-Wire_Devices','Sensing':'Smart_Port_Devices','Vision':'Vision','Pneumatics':'Pneumatics','Inertial':'Smart_Port_Devices','Screen':'Brain','SDcard':'Brain','Micropython_libraries':'MicroPython','Arm':'CTE_Workcell','Magnet':'Magnet','Sound':'Sound','Help_Landing':'Essentials','index':'Essentials'}
+            group=mapping.get(first,first)
         intro=en_soup.find('p'); zh_intro=zh_soup.find('p')
         catalog.append({**entry,'key':key,'group':group,'zhTitle':zh_title,
             'intro':intro.get_text(' ',strip=True) if intro else '',
             'zhIntro':zh_intro.get_text(' ',strip=True) if zh_intro else '',
             'headings':headings,
             'text':en_soup.get_text(' ',strip=True), 'zhText':zh_soup.get_text(' ',strip=True)})
-    (OUT/'catalog.json').write_text(json.dumps({'snapshotDate':MANIFEST['snapshotDate'],
+    (OUT/'catalog.json').write_text(json.dumps({'snapshotDate':snapshot_date,
         'documents':catalog,'translation':'Build-time machine-assisted translation with a protected code glossary and editorial corrections.'},ensure_ascii=False),encoding='utf-8')
     media=OUT/'media'; media.mkdir(exist_ok=True)
     def download_asset(pair):
@@ -312,4 +377,14 @@ def main():
     print('Built:',len(catalog),'documents,',len(ASSETS),'local illustrations',flush=True)
 
 DOC_IDS={e['id'] for e in MANIFEST['documents']}
-if __name__ == '__main__': main()
+if __name__ == '__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--python',action='store_true');parser.add_argument('--export-pending',action='store_true');args=parser.parse_args()
+    python_manifest=ROOT/'sources/python-manifest.json'
+    if python_manifest.exists():
+        python_snapshot=json.loads(python_manifest.read_text(encoding='utf-8'))
+        DOC_IDS.update(e['id'] for e in python_snapshot['documents'])
+        if args.python:
+            MANIFEST=python_snapshot
+            python_cache=ROOT/'sources/python-translation-cache.json'
+            if python_cache.exists():CACHE.update(json.loads(python_cache.read_text(encoding='utf-8')))
+    main(args.export_pending)

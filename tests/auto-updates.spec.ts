@@ -13,7 +13,7 @@ test('a synchronized document immediately enters search and offline reading',asy
   await page.goto('/#updates');
   await page.getByRole('button',{name:'立即同步并检查新版'}).click();
   await expect(page.locator('.auto-update-results')).toContainText('新文档已加入文档库');
-  await expect(page.locator('.update-metrics')).toContainText('67');
+  await expect(page.locator('.update-metrics')).toContainText(String(original.documents.length+1));
   await page.getByRole('switch',{name:'自动更新文档',exact:true}).click();
   await expect(page.getByRole('switch',{name:'自动更新文档',exact:true})).toHaveAttribute('aria-checked','false');
   await page.getByRole('button',{name:'重启并更新'}).click();
@@ -33,6 +33,6 @@ test('automatic startup respects a disabled preference and failures keep documen
   await page.goto('/#updates');
   await expect(page.locator('.auto-update-results')).toContainText('暂时无法完成更新',{timeout:10000});
   expect(await page.evaluate(()=>JSON.parse(localStorage.getItem('auto-options')!))).toEqual({documents:false,application:true});
-  await page.getByRole('button',{name:'全部 API',exact:false}).first().click();
-  await expect(page.locator('.document-card')).toHaveCount(66);
+  await page.locator('.main-nav').getByRole('button',{name:/C\+\+ API/}).click();
+  await expect(page.locator('.document-card')).toHaveCount(original.documents.filter((d:{id:string})=>!d.id.startsWith('python/')).length);
 });

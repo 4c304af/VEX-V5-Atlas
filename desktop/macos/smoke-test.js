@@ -41,6 +41,18 @@ void (async () => {
       button('对照').click(); await until(() => document.querySelectorAll('.doc-column').length === 2);
       const columns = [...document.querySelectorAll('.doc-column')].map(col => [...col.querySelectorAll('pre code')].map(el => el.textContent));
       assert(JSON.stringify(columns[0]) === JSON.stringify(columns[1]), 'Bilingual C++ differs');
+      document.querySelector('.snackbar button')?.click();
+      await until(() => !document.querySelector('.snackbar'));
+      location.hash = '#doc/python/Drivetrain';
+      await until(() => document.querySelector('.snapshot-chip')?.textContent.includes('Python') &&
+        document.querySelector('.doc-content pre[data-code-language="Python"] code') && document.querySelector('.copy-code'));
+      const pythonCode = document.querySelector('.doc-content pre code').textContent;
+      assert(document.querySelector('.doc-content pre .token'), 'Python syntax was not highlighted');
+      document.querySelector('.copy-code').click();
+      await until(() => document.querySelector('[role=status]')?.textContent.includes('代码已复制'));
+      assert(await call('test:clipboard') === pythonCode, 'Native clipboard differs from the original Python');
+      const pythonColumns = [...document.querySelectorAll('.doc-column')].map(col => [...col.querySelectorAll('pre code')].map(el => el.textContent));
+      assert(pythonColumns.length === 2 && JSON.stringify(pythonColumns[0]) === JSON.stringify(pythonColumns[1]), 'Bilingual Python differs');
       location.hash = '#settings'; await until(() => button('深色')); button('深色').click();
       const hex = document.querySelector('input[aria-label="颜色值"]');
       setter.call(hex, '#ffcc00'); hex.dispatchEvent(new Event('input', { bubbles: true }));

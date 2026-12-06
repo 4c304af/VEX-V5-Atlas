@@ -83,7 +83,7 @@ internal sealed class OfficialDocumentationFetcher : IDocumentationFetcher,IDisp
     private static bool Allowed(Uri uri) {
         return uri.Scheme=="https" && uri.Host=="api.vex.com" && uri.IsDefaultPort &&
             (uri.AbsolutePath=="/v5/searchindex.js" ||
-             uri.AbsolutePath.StartsWith("/v5/_sources/home/cpp/",StringComparison.Ordinal) && uri.AbsolutePath.EndsWith(".md.txt",StringComparison.Ordinal));
+             (uri.AbsolutePath.StartsWith("/v5/_sources/home/cpp/",StringComparison.Ordinal)||uri.AbsolutePath.StartsWith("/v5/_sources/home/python/",StringComparison.Ordinal)) && uri.AbsolutePath.EndsWith(".md.txt",StringComparison.Ordinal));
     }
     public async Task<string> GetAsync(string url,CancellationToken cancellation) {
         Uri uri=new Uri(url);
@@ -133,7 +133,7 @@ internal sealed class DocumentationUpdateChecker {
         using(var hash=SHA256.Create())return BitConverter.ToString(hash.ComputeHash(Encoding.UTF8.GetBytes(text))).Replace("-","").ToLowerInvariant();
     }
     private static bool ValidId(string id) { return id!=null&&Regex.IsMatch(id,@"^[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*$"); }
-    private static List<SnapshotDocument> ParseIndex(string raw) {
+    private static List<SnapshotDocument> ParseIndex(string raw,bool python) {
         raw=raw.TrimStart('\ufeff').Trim();
         var match=Regex.Match(raw,@"\ASearch\.setIndex\s*\((.*)\)\s*;?\s*\z",RegexOptions.Singleline);
         if(!match.Success)throw new DocumentationFetchException("invalid-index");
@@ -147,12 +147,13 @@ internal sealed class DocumentationUpdateChecker {
             for(int i=0;i<names.Length;i++) {
                 string name=names[i] as string;
                 if(name==null)throw new FormatException();
-                if(!name.StartsWith("home/cpp/",StringComparison.Ordinal))continue;
-                string id=name.Substring(9);string title=titles[i] as string;
+                bool isPython=name.StartsWith("home/python/",StringComparison.Ordinal);
+                if(!name.StartsWith("home/cpp/",StringComparison.Ordinal)&&!(python&&isPython))continue;
+                string id=isPython?name.Substring(5):name.Substring(9);string title=titles[i] as string;
                 if(!ValidId(id)||string.IsNullOrWhiteSpace(title)||!seen.Add(id))throw new FormatException();
                 result.Add(new SnapshotDocument { id=id,title=WebUtility.HtmlDecode(title) });
             }
-            if(!seen.Contains("index"))throw new FormatException();
+            if(!seen.Contains("index")||python&&!seen.Contains("python/index"))throw new FormatException();
             return result;
         }catch(DocumentationFetchException) { throw; }
          catch(Exception error) {
@@ -160,9 +161,10 @@ internal sealed class DocumentationUpdateChecker {
             throw new DocumentationFetchException("invalid-index");
         }
     }
+    private static string SourcePath(string id) {return "home/"+(id.StartsWith("python/",StringComparison.Ordinal)?id:"cpp/"+id);}
     private static DocumentationChange Change(SnapshotDocument entry,string kind) {
         return new DocumentationChange { id=entry.id,title=entry.title,zhTitle=entry.zhTitle,kind=kind,
-            source=BaseUrl+"home/cpp/"+entry.id+".html" };
+            source=BaseUrl+SourcePath(entry.id)+".html" };
     }
     internal async Task<DocumentationUpdateResult> CheckAsync(DocumentationSnapshot snapshot,IProgress<DocumentationProgress> progress,CancellationToken cancellation) {
         var result=new DocumentationUpdateResult { snapshotDate=snapshot.snapshotDate,snapshotId=snapshot.snapshotId };
@@ -171,7 +173,7 @@ internal sealed class DocumentationUpdateChecker {
                 throw new DocumentationFetchException("invalid-snapshot");
             var baseline=snapshot.documents.ToDictionary(d=>d.id,StringComparer.Ordinal);
             if(progress!=null)progress.Report(new DocumentationProgress {phase="index"});
-            var remote=ParseIndex(await fetcher.GetAsync(BaseUrl+"searchindex.js",cancellation).ConfigureAwait(false));
+            var remote=ParseIndex(await fetcher.GetAsync(BaseUrl+"searchindex.js",cancellation).ConfigureAwait(false),snapshot.documents.Any(d=>d.id.StartsWith("python/",StringComparison.Ordinal)));
             result.total=remote.Count;
             var remoteIds=new HashSet<string>(remote.Select(d=>d.id),StringComparer.Ordinal);
             var changes=new ConcurrentBag<DocumentationChange>();var failures=new ConcurrentBag<DocumentationFailure>();
@@ -184,7 +186,7 @@ internal sealed class DocumentationUpdateChecker {
                         SnapshotDocument original;
                         baseline.TryGetValue(entry.id,out original);
                         if(original==null)changes.Add(Change(entry,"added"));
-                        string content=await fetcher.GetAsync(BaseUrl+"_sources/home/cpp/"+entry.id+".md.txt",cancellation).ConfigureAwait(false);
+                        string content=await fetcher.GetAsync(BaseUrl+"_sources/"+SourcePath(entry.id)+".md.txt",cancellation).ConfigureAwait(false);
                         if(content.TrimStart('\ufeff',' ','\r','\n','\t').StartsWith("<",StringComparison.Ordinal)||!Regex.IsMatch(content,@"(?m)^#\s+\S"))
                             throw new DocumentationFetchException("invalid-content");
                         if(original!=null&&(CanonicalHash(content)!=original.sha256||entry.title!=original.title)) {

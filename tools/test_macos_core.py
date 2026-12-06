@@ -20,6 +20,14 @@ def fixture(folder, kind):
     entry.update(id='Smart_Port_Devices/Atlas_Mac_Test', key='Smart_Port_Devices--Atlas_Mac_Test', title='Mac Test', zhTitle='Mac 测试页面')
     catalog['documents'].append(entry)
     baseline['documents'].append({key: entry[key] for key in ('id', 'title', 'zhTitle', 'sha256')})
+    if kind == 'missing-python':
+        removed = [page for page in catalog['documents'] if page['id'].startswith('python/')]
+        catalog['documents'] = [page for page in catalog['documents'] if not page['id'].startswith('python/')]
+        baseline['documents'] = [page for page in baseline['documents'] if not page['id'].startswith('python/')]
+        for page in removed:
+            files.pop(page['key'] + '.json', None)
+    if kind == 'mismatched-baseline':
+        baseline['documents'][-1]['id'] = 'python/Unknown_Page'
     snapshot = hashlib.sha256(kind.encode()).hexdigest()
     for value in (catalog, baseline):
         value.update(snapshotId=snapshot, snapshotDate='2000-01-01' if kind == 'older' else '2099-01-01')
@@ -27,7 +35,7 @@ def fixture(folder, kind):
     files['update-manifest.json'] = json.dumps(baseline, ensure_ascii=False).encode()
     files[entry['key'] + '.json'] = json.dumps({'id': entry['id'], 'en': '<p>New page</p>',
                                                'zh': '' if kind == 'empty-translation' else '<p>新增页面</p>'}).encode()
-    manifest = {'format': 1, 'minimumAppVersion': '999.0.0' if kind == 'future' else '1.1.0',
+    manifest = {'format': 1, 'minimumAppVersion': '999.0.0' if kind == 'future' else '1.3.0' if kind == 'python-minimum' else '1.1.0',
                 'snapshotId': snapshot, 'snapshotDate': baseline['snapshotDate'], 'documentCount': len(catalog['documents']),
                 'files': [{'name': name, 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()} for name, data in sorted(files.items())]}
     if kind == 'hash':
@@ -49,7 +57,7 @@ def main():
         raise SystemExit('The native macOS core tests must run on a Mac.')
     with tempfile.TemporaryDirectory(prefix='v5atlas-core-test-') as temporary:
         folder = Path(temporary)
-        for kind in ('added', 'modified', 'traversal', 'hash', 'empty-translation', 'missing', 'future', 'older', 'duplicate'):
+        for kind in ('added', 'modified', 'traversal', 'hash', 'empty-translation', 'missing', 'future', 'older', 'duplicate', 'missing-python', 'mismatched-baseline', 'python-minimum'):
             fixture(folder, kind)
         binary = folder / 'MacCoreTests'
         subprocess.run(['xcrun', 'swiftc', '-swift-version', '5', '-parse-as-library', '-framework', 'CryptoKit',

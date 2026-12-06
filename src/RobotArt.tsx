@@ -1,6 +1,6 @@
 import { motion, useReducedMotion } from 'motion/react';
 
-export default function RobotArt({ animate = true }: { animate?: boolean }) {
+export default function RobotArt({ animate = true, python = false }: { animate?: boolean; python?: boolean }) {
   const reduced = useReducedMotion();
   const enabled = animate && !reduced;
   return <svg className="robot-art" viewBox="0 0 480 350" fill="none" aria-hidden="true">
@@ -38,7 +38,7 @@ export default function RobotArt({ animate = true }: { animate?: boolean }) {
       <path d="m147 207 16-7m-4 12 16-7m77 24 13-7m1-1 13-7m-132-8 3 12m13-17 3 12" stroke="#e0ebce" strokeWidth="3" strokeLinecap="round" />
     </motion.g>
     <g transform="translate(326 267)"><rect width="104" height="29" rx="14.5" fill="#f7f9f0" stroke="#b8cabc" /><circle cx="15" cy="14.5" r="3" fill="#006b57" /><text x="27" y="19" fontSize="10" fontFamily="monospace" fill="#1c5848">ready to build</text></g>
-    <g transform="translate(46 120)"><rect width="100" height="29" rx="10" fill="#e7e3f7" /><text x="12" y="19" fontFamily="monospace" fontSize="11" fill="#695694">spin(forward);</text></g>
+    <g transform="translate(46 120)"><rect width="100" height="29" rx="10" fill="#e7e3f7" /><text x="12" y="19" fontFamily="monospace" fontSize="11" fill="#695694">{python?'spin(FORWARD)':'spin(forward);'}</text></g>
     <circle cx="389" cy="175" r="6" fill="#e8ad63" /><path d="M70 267v14m-7-7h14" stroke="#7e9a75" strokeWidth="2" strokeLinecap="round" />
   </svg>;
 }

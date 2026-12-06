@@ -12,7 +12,7 @@ for entry in catalog['documents']:
     page=json.loads((docs/name).read_text(encoding='utf-8'))
     for media in re.findall(r'\./docs/(media/[A-Za-z0-9_.-]+)',page['en']+page['zh']):names.add(media)
 files=[{'name':name,'size':(docs/name).stat().st_size,'sha256':hashlib.sha256((docs/name).read_bytes()).hexdigest()} for name in sorted(names)]
-manifest={'format':1,'minimumAppVersion':'1.1.0','snapshotId':baseline['snapshotId'],
+manifest={'format':1,'minimumAppVersion':'1.3.0' if any(d['id'].startswith('python/') for d in catalog['documents']) else '1.1.0','snapshotId':baseline['snapshotId'],
           'snapshotDate':baseline['snapshotDate'],'documentCount':len(catalog['documents']),'files':files}
 release=ROOT/'release';release.mkdir(exist_ok=True)
 target=release/'V5-Atlas-documents.zip'

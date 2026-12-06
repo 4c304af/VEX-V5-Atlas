@@ -6,6 +6,7 @@ import {chromium} from 'playwright';
 const root=path.resolve(import.meta.dirname,'..');
 const fixture=JSON.parse(readFileSync(path.join(root,'build/auto-update-fixture.json'),'utf8'));
 const version=JSON.parse(readFileSync(path.join(root,'package.json'),'utf8')).version;
+const cppCount=JSON.parse(readFileSync(path.join(root,'public/docs/catalog.json'),'utf8')).documents.filter(d=>!d.id.startsWith('python/')).length;
 const profile=path.join(root,'build','native-sync-'+Date.now());
 execFileSync(fixture.installer,[path.join(profile,'atlas-data'),path.join(root,'public/docs'),fixture.package],{windowsHide:true});
 const delay=ms=>new Promise(r=>setTimeout(r,ms));let child,browser;
@@ -22,7 +23,7 @@ async function close(page){
 try{
   for(let attempt=0;attempt<2;attempt++){
     const page=await launch();const errors=[];page.on('pageerror',error=>errors.push(error.message));
-    assert.match(await page.locator('.stats-strip').innerText(),/67/);
+    assert.match(await page.locator('.stats-strip').innerText(),new RegExp(String(cppCount+1)));
     await browser.contexts()[0].setOffline(true);
     await page.keyboard.press('Control+k');await page.getByRole('textbox',{name:'搜索 API'}).fill('uniqueSyncToken');
     await page.locator('.search-result').click();await page.locator('.doc-content pre code').first().waitFor();
@@ -33,5 +34,5 @@ try{
     // Reset the reading language for the next launch while keeping the installed dataset.
     await page.getByRole('button',{name:'中',exact:true}).click();await close(page);
   }
-  console.log('PASS: native updated 67-page library, new-page search, bilingual reading offline and persistence across restart');
+  console.log('PASS: native updated library, new-page search, bilingual reading offline and persistence across restart');
 }finally{await browser?.close().catch(()=>{});if(child?.exitCode===null)child.kill();}

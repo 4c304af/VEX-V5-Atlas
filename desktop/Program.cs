@@ -20,6 +20,7 @@ using Microsoft.Web.WebView2.WinForms;
 internal static class Program {
     internal static string BundleRoot;
     internal static bool Testing;
+    internal static int DebugPort = 9336;
     internal static string Profile;
     internal static string DataRoot = StoragePaths.DefaultRoot;
     internal static string LogPath { get { return Path.Combine(DataRoot, "V5Atlas-startup.log"); } }
@@ -36,6 +37,8 @@ internal static class Program {
             string apply=args.FirstOrDefault(a=>a.StartsWith("--apply-update="));
             if(apply!=null) { AutomaticUpdater.Apply(int.Parse(apply.Substring(15)));return; }
             Testing = args.Contains("--test");
+            string debugPort = Testing ? args.FirstOrDefault(a => a.StartsWith("--debug-port=")) : null;
+            if (debugPort != null && (!int.TryParse(debugPort.Substring(13), out DebugPort) || DebugPort < 1024 || DebugPort > 65535)) throw new ArgumentException("Invalid test debugging port.");
             string customProfile = args.FirstOrDefault(a => a.StartsWith("--profile="));
             string testRoot = Testing ? args.FirstOrDefault(a => a.StartsWith("--user-root=")) : null;
             var storage = new StoragePaths(customProfile == null ? null : customProfile.Substring(10), testRoot == null ? StoragePaths.DefaultRoot : Path.GetFullPath(testRoot.Substring(12)));
@@ -125,7 +128,7 @@ internal sealed class AtlasForm : Form {
     private CancellationTokenSource updateCancellation;
 
     internal AtlasForm() {
-        Text = "V5 Atlas · VEX V5 C++ API";
+        Text = "V5 Atlas · VEX V5 C++ / Python API";
         ClientSize = new Size(1440, 920);
         MinimumSize = new Size(920, 680);
         StartPosition = FormStartPosition.CenterScreen;
@@ -141,7 +144,7 @@ internal sealed class AtlasForm : Form {
         base.OnLoad(e);
         try {
             var options = new CoreWebView2EnvironmentOptions();
-            options.AdditionalBrowserArguments = "--disable-background-networking --disable-component-update" + (Program.Testing ? " --remote-debugging-port=9336" : "");
+            options.AdditionalBrowserArguments = "--disable-background-networking --disable-component-update" + (Program.Testing ? " --remote-debugging-port=" + Program.DebugPort : "");
             CoreWebView2Environment environment = await CoreWebView2Environment.CreateAsync(null, Program.Profile, options);
             await view.EnsureCoreWebView2Async(environment);
             CoreWebView2 core = view.CoreWebView2;

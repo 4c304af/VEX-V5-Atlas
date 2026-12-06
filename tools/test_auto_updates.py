@@ -13,14 +13,20 @@ def make_fixture(kind):
     entry['source']='https://api.vex.com/v5/home/cpp/'+entry['id']+'.html'
     catalog['documents'].append(entry)
     baseline['documents'].append({k:entry[k] for k in ['id','title','zhTitle','sha256']})
+    if kind=='missing-python':
+        removed=[d for d in catalog['documents'] if d['id'].startswith('python/')]
+        catalog['documents']=[d for d in catalog['documents'] if not d['id'].startswith('python/')]
+        baseline['documents']=[d for d in baseline['documents'] if not d['id'].startswith('python/')]
+        for page in removed:files.pop(page['key']+'.json',None)
+    if kind=='mismatched-baseline':baseline['documents'][-1]['id']='python/Unknown_Page'
     page={'id':entry['id'],'en':'<h1>Atlas Test Sensor</h1><p>uniqueSyncToken</p><pre><code>sensor.read();</code></pre>','zh':'<h1>更新测试传感器</h1><p>uniqueSyncToken</p><pre><code>sensor.read();</code></pre>','headings':[]}
     if kind=='modified':page['zh']=page['zh'].replace('uniqueSyncToken','uniqueSyncToken modified')
     if kind=='empty-translation':page['zh']=''
     snapshot=hashlib.sha256(('fixture-'+kind).encode()).hexdigest()
-    for item in [catalog,baseline]:item.update(snapshotId=snapshot,snapshotDate='2020-01-01' if kind=='older' else baseline['snapshotDate'])
+    for item in [catalog,baseline]:item.update(snapshotId=snapshot,snapshotDate='2020-01-01' if kind=='older' else '2099-01-01' if kind=='missing-python' else baseline['snapshotDate'])
     files['catalog.json']=json.dumps(catalog,ensure_ascii=False).encode();files['update-manifest.json']=json.dumps(baseline,ensure_ascii=False).encode()
     files[entry['key']+'.json']=json.dumps(page,ensure_ascii=False).encode()
-    manifest={'format':1,'minimumAppVersion':'999.0.0' if kind=='future' else '1.1.0','snapshotId':snapshot,'snapshotDate':baseline['snapshotDate'],'documentCount':len(catalog['documents']),'files':[{'name':name,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()} for name,data in sorted(files.items())]}
+    manifest={'format':1,'minimumAppVersion':'999.0.0' if kind=='future' else '1.3.0' if kind=='python-minimum' else '1.1.0','snapshotId':snapshot,'snapshotDate':baseline['snapshotDate'],'documentCount':len(catalog['documents']),'files':[{'name':name,'size':len(data),'sha256':hashlib.sha256(data).hexdigest()} for name,data in sorted(files.items())]}
     if kind=='hash':files[entry['key']+'.json']+=b' '
     if kind=='traversal':files['../escape.json']=b'{}'
     if kind=='missing':del files[entry['key']+'.json']
@@ -28,7 +34,7 @@ def make_fixture(kind):
     with zipfile.ZipFile(fixtures/(kind+'.zip'),'w',zipfile.ZIP_DEFLATED) as z:
         z.writestr('package-manifest.json',json.dumps(manifest))
         for name,data in files.items():z.writestr(name,data)
-for kind in ['added','modified','traversal','hash','empty-translation','missing','future','older','duplicate']:make_fixture(kind)
+for kind in ['added','modified','traversal','hash','empty-translation','missing','future','older','duplicate','missing-python','mismatched-baseline','python-minimum']:make_fixture(kind)
 refs=['/reference:'+r for r in ['System.Net.Http.dll','System.Web.Extensions.dll','System.IO.Compression.dll','System.IO.Compression.FileSystem.dll']]
 exe=BUILD/'AutoUpdateTests.exe'
 subprocess.run([CSC,'/nologo','/nowarn:0649','/target:exe','/out:'+str(exe),*refs,str(ROOT/'desktop/AutoUpdates.cs'),str(ROOT/'desktop/DocumentationUpdates.cs'),str(ROOT/'tests/AutoUpdateTests.cs')],check=True)
